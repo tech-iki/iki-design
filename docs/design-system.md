@@ -2042,7 +2042,7 @@ is the package's to curate. Two sizes and no others, held by `icon.test.ts`:
 
 <!-- components:icon -->
 ```
-Icon size=20  stroke 1.4   the rail: myTasks timesheet tasks review workstreams policies people import settings guide reports updates record sidebar signOut
+Icon size=20  stroke 1.4   the rail: myTasks timesheet tasks review workstreams policies people import settings guide reports updates record sidebar signOut library calls callsAdmin dashboard submissions editorialQueue committee resources journalIssues accessRequests audit
 Icon size=16  stroke 1.5   rows and inline: everything else
   svg         viewBox 0 0 24 24, fill none, stroke currentColor, round caps and joins, aria-hidden, focusable=false
 ```

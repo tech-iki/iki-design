@@ -47,6 +47,18 @@ const VOCABULARY: readonly Entry[] = [
   NAV("record", "briefcase", "Own employment record"),
   NAV("sidebar", "panel-left", "Collapse or expand the rail"),
   NAV("signOut", "log-out", "Sign out"),
+  // 20px nav glyphs: the Digital Library rail (#34)
+  NAV("library", "library-big", "Library: the collection, books on a shelf, one leaning"),
+  NAV("calls", "megaphone", "Calls for papers: a megaphone"),
+  NAV("callsAdmin", "calendar-clock", "Manage calls: a calendar and a clock, because a call is a dated window; not a cog, whose teeth turn to fuzz at 20px"),
+  NAV("dashboard", "layout-dashboard", "Dashboard: your overview, tiles of unequal size"),
+  NAV("submissions", "file-up", "Your submissions: a page with an arrow up"),
+  NAV("editorialQueue", "list-todo", "Editorial queue: a list of open items awaiting an editor"),
+  NAV("committee", "landmark", "Committee queue: a pillared building, the institution deciding"),
+  NAV("resources", "folder-open", "Manage resources: an open folder; not a stack of pages, which journalIssues already reads as"),
+  NAV("journalIssues", "book-copy", "Journal issues: copies of a bound volume"),
+  NAV("accessRequests", "user-plus", "Account requests: a person waiting to be added"),
+  NAV("audit", "scroll-text", "Audit log: a scroll of entries"),
   // 16px row and inline glyphs
   ROW("expand", "maximize-2", "Open the full record"),
   ROW("drop", "download", "Drop, archive or move to Trash: an arrow into an open tray, not a bin; a bin would promise a destruction the app does not perform"),
@@ -81,6 +93,8 @@ const VOCABULARY: readonly Entry[] = [
   ROW("dragHandle", "grip-vertical", "Drag handle"),
   ROW("warning", "triangle-alert", "Warning"),
   ROW("info", "info", "Information"),
+  ROW("restricted", "lock-keyhole", "Restricted: needs sign-in, a padlock"),
+  ROW("trusted", "shield-check", "Verified or peer-reviewed: a shield with a tick"),
 ];
 
 const strokeFor = (size: IconSize): Stroke => (size === 20 ? 1.4 : 1.5);
