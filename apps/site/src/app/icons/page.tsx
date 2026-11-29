@@ -15,6 +15,7 @@ import { CodeBlock } from "@/components/code-block";
 import { Mono } from "@/components/rich";
 import { P, Section } from "@/components/section";
 import { Specimen } from "@/components/specimen";
+import { SpecimenMark, specimenRailClass } from "@/components/specimen-rail";
 
 export const metadata: Metadata = {
   title: "Icons",
@@ -68,28 +69,22 @@ function Grid({ items, onNavy }: { items: Entry[]; onNavy: boolean }) {
 /**
  * The Digital Library's rail (#34), drawn with the package's own Rail, NavGroup
  * and NavLink at 20px. As on `/components`, the specimen drops the rail's
- * sticky full-height frame, its links go nowhere but this section, and the
- * current one says `aria-current="true"`: the page's real current link is in
- * the site's own rail. Group headings are `<h4>`, under the specimen's `<h3>`.
+ * sticky full-height frame (`specimenRailClass`), its links go nowhere but
+ * this section, and the current one says `aria-current="true"`: the page's
+ * real current link is in the site's own rail. Group headings are `<h4>`, under the specimen's `<h3>`.
  * The system admin sees all thirteen destinations, the most any role does.
  */
-const SPECIMEN_RAIL = "static! h-[56rem]!";
-
 function LibraryRail({ label, collapsed = false }: { label: string; collapsed?: boolean }) {
   return (
     <Rail
       label={label}
       collapsed={collapsed}
-      className={SPECIMEN_RAIL}
+      className={specimenRailClass("tall")}
       brand={
         <RailBrand
           name="IKI Digital Library"
           href="#library-rail"
-          mark={
-            <span className="grid size-7 place-items-center rounded-full bg-paper/12 font-mono text-xs font-semibold text-paper">
-              L
-            </span>
-          }
+          mark={<SpecimenMark letter="L" />}
         />
       }
       foot={<NavButton icon="signOut">Sign out</NavButton>}

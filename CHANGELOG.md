@@ -99,11 +99,14 @@ token or class is a major.
   `editorialQueue` (list-todo), `committee` (landmark), `resources`
   (folder-open), `journalIssues` (book-copy), `accessRequests` (user-plus),
   `audit` (scroll-text). At 16px: `restricted` (lock-keyhole, needs sign-in)
-  and `trusted` (shield-check, verified or peer-reviewed). Three mappings
-  differ from the issue: the issue's `calendar-cog` for `callsAdmin` is
-  refused under the no-cog rule; the Library's `BookOpen` maps to `library`,
-  not `guide`, which means the help guide; its `FileText` maps to
-  `submissions`, not `reports`. The cog check in `icon.test.ts` now also
+  and `trusted` (shield-check, verified or peer-reviewed). Three sources
+  differ from the issue's suggestions: `library` is library-big, not library;
+  `resources` is folder-open, not files, which drew the same offset stack as
+  book-copy; `callsAdmin` is calendar-clock, the issue's `calendar-cog` being
+  refused under the no-cog rule. Two of the Library's lucide icons map to
+  other names than the issue gave: `BookOpen` to `library`, not `guide`,
+  which means the help guide; `FileText` to `submissions` on the Submissions
+  row and to `calls` on "Calls for papers", not `reports`. The cog check in `icon.test.ts` now also
   catches a cog worn as a badge, with a negative control, and a test holds
   that no two names in the Library's rail share a drawing. The showcase's
   `/icons` draws the Library's rail with `Rail`, `NavGroup` and `NavLink`.

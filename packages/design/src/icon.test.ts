@@ -29,6 +29,13 @@ const firstOfSize = (size: 16 | 20) => entries.find(([, v]) => v.size === size)!
 /** A cog anywhere in a source name, alone or as a badge (`calendar-cog`): the §8 judgement. */
 const COG = /(^|-)(settings|cog)(-|$)/;
 
+/** The names whose drawing is a cog: the other §8 judgement, run the same way as the bin check. */
+function cogSources(map: Record<string, { source: string }>): string[] {
+  return Object.entries(map)
+    .filter(([, v]) => COG.test(v.source))
+    .map(([name]) => name);
+}
+
 /** The names whose drawing is a bin: the §8 judgement, as a function so a control can run it. */
 function binSources(map: Record<string, { source: string }>): string[] {
   return Object.entries(map)
@@ -61,10 +68,10 @@ describe("the vocabulary", () => {
     }
   });
 
-  it("negative control: the cog check also catches a cog worn as a badge", () => {
-    expect("calendar-cog").toMatch(COG);
-    expect("settings").toMatch(COG);
-    expect("calendar-clock").not.toMatch(COG);
+  it("negative control: the cog check catches a cog worn as a badge", () => {
+    const fake = { ...ICONS, callsAdmin: { ...ICONS.callsAdmin, source: "calendar-cog" } };
+    expect(cogSources(ICONS)).toEqual([]);
+    expect(cogSources(fake)).toEqual(["callsAdmin"]);
   });
 
   // The Digital Library's rail and gate (#34): each name at the one size its consumer uses.

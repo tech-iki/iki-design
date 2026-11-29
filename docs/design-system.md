@@ -640,14 +640,14 @@ is an `<a>` and needs `href`.
 ```tsx
 // Next.js, in a Server or a Client Component
 import Link from "next/link";
-<NavLink render={<Link href="/calls" prefetch={false} />} icon="tasks" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
+<NavLink render={<Link href="/calls" prefetch={false} />} icon="calls" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
 
 // React Router: its Link, never its NavLink; the app's matching goes through isActivePath
 import { Link, useLocation } from "react-router";
-<NavLink render={<Link to="/calls" />} icon="tasks" current={isActivePath(useLocation().pathname, "/calls")}>Calls</NavLink>
+<NavLink render={<Link to="/calls" />} icon="calls" current={isActivePath(useLocation().pathname, "/calls")}>Calls</NavLink>
 
 // A function, when the link has to be built rather than cloned
-<NavLink render={(props) => <Link {...props} to={{ pathname: "/calls", search }} />} icon="tasks">Calls</NavLink>
+<NavLink render={(props) => <Link {...props} to={{ pathname: "/calls", search }} />} icon="calls">Calls</NavLink>
 ```
 
 - **Pass the router's `Link`, not its `NavLink`: the package's `current` is
@@ -2061,7 +2061,9 @@ Digital Library (#34). Eleven of those are its rail at 20px — `library`,
 are 16px: `restricted` (needs sign-in, a padlock) and `trusted` (verified or
 peer-reviewed, a shield with a tick). The issue suggested `calendar-cog` for
 `callsAdmin`; it was refused under the no-cog rule below, and `calendar-clock`
-draws it instead. Two judgements are kept
+draws it instead. The Library's `BookOpen` maps to `library`, not `guide`,
+and its `FileText` to `submissions` or `calls`, not `reports`, because `guide`
+means the help guide and `reports` means Work OS's reports. Two judgements are kept
 from the hand-drawn set and now held by test: Settings is two sliders rather
 than a cog, because a cog's teeth turn to fuzz at 20px on navy; the drop action
 is an arrow into an open tray rather than a bin, because a bin would promise a
@@ -2469,7 +2471,11 @@ The adoption path:
    `EmptyState` and the rest from the package root, and `Icon` for icons, which
    are lucide drawings at the version recorded in `LUCIDE_VERSION`. The library
    may keep a thin local wrapper where a spike found one is needed, as it does
-   for forms. Six icon names with no counterpart await #34.
+   for forms. The six lucide icons it imported map to names (#34):
+   `ArrowRight` to `next`; `BookOpen` and `Library` to `library`; `FileText`
+   to `submissions` on the Submissions row and to `calls` on "Calls for
+   papers"; `ShieldCheck` to `trusted`; `LockKeyhole` to `restricted` on Sign
+   in and to `signOut` on Sign out.
 4. **Use the package's contrast helper** (`contrast`, `TOKEN_PAIRS` and
    `THRESHOLD`) rather than a copy of `ui-contrast.ts`, and list the pairs the
    library actually renders.

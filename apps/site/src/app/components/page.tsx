@@ -44,6 +44,7 @@ import {
 } from "@/components/overlay-specimens";
 import { Mono } from "@/components/rich";
 import { Specimen } from "@/components/specimen";
+import { SpecimenMark, specimenRailClass } from "@/components/specimen-rail";
 import { P, Section } from "@/components/section";
 
 export const metadata: Metadata = {
@@ -256,12 +257,12 @@ const RAIL_USE = `// app/layout.tsx: a Server Component. Only the links read the
     }
   >
     <NavGroup heading="Library">
-      <NavLink href="/library" icon="reports" current={isActivePath(pathname, "/library")}>Library</NavLink>
-      <NavLink href="/calls" icon="tasks" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
+      <NavLink href="/library" icon="library" current={isActivePath(pathname, "/library")}>Library</NavLink>
+      <NavLink href="/calls" icon="calls" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
     </NavGroup>
     {isAdmin && (
       <NavGroup heading="Admin">
-        <NavLink href="/audit" icon="review" current={isActivePath(pathname, "/audit")}>Audit</NavLink>
+        <NavLink href="/audit" icon="audit" current={isActivePath(pathname, "/audit")}>Audit</NavLink>
       </NavGroup>
     )}
   </Rail>
@@ -270,16 +271,16 @@ const RAIL_USE = `// app/layout.tsx: a Server Component. Only the links read the
 
 const ROUTER_USE = `// Next.js: hand NavLink the router's Link; aria-current and the classes land on it.
 import Link from "next/link";
-<NavLink render={<Link href="/calls" />} icon="tasks" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
+<NavLink render={<Link href="/calls" />} icon="calls" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
 
 // React Router: its Link, never its NavLink, which overrides aria-current with
 // its own matching. Link takes \`to\`; the app's matching goes through isActivePath.
 import { Link, useLocation } from "react-router";
 const { pathname } = useLocation();
-<NavLink render={<Link to="/calls" />} icon="tasks" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
+<NavLink render={<Link to="/calls" />} icon="calls" current={isActivePath(pathname, "/calls")}>Calls</NavLink>
 
 // A function, when the link is built rather than cloned.
-<NavLink render={(props) => <Link {...props} to={{ pathname: "/calls", search }} />} icon="tasks">Calls</NavLink>`;
+<NavLink render={(props) => <Link {...props} to={{ pathname: "/calls", search }} />} icon="calls">Calls</NavLink>`;
 
 const ACTIVE_USE = `isActivePath("/calls/42", "/calls")                     // true: below it, on a segment boundary
 isActivePath("/calls-admin", "/calls")                  // false: a sibling, not a child
@@ -289,29 +290,23 @@ isActivePath("/calls/42", "/calls", { exact: true })    // false
 isActivePath("/tasks/summary", "/tasks", { exclude: ["/tasks/summary"] })  // false: it has its own entry`;
 
 /**
- * The specimen rails sit in the page, not beside it, so they drop the rail's
- * sticky full-height frame. Their links go nowhere but this section, and the
- * current one says `aria-current="true"`, not `"page"`: the page's real
- * current link is in the site's own rail, and a screen reader should hear
- * one current page.
+ * The specimen rails sit in the page, not beside it (`specimenRailClass`).
+ * Their links go nowhere but this section, and the current one says
+ * `aria-current="true"`, not `"page"`: the page's real current link is in the
+ * site's own rail, and a screen reader should hear one current page.
  */
-const SPECIMEN_RAIL = "static! h-[30rem]!";
 
 function SpecimenRail({ label, collapsed = false }: { label: string; collapsed?: boolean }) {
   return (
     <Rail
       label={label}
       collapsed={collapsed}
-      className={SPECIMEN_RAIL}
+      className={specimenRailClass("short")}
       brand={
         <RailBrand
           name="IKI Library"
           render={<Link href="/components#the-rail" />}
-          mark={
-            <span className="grid size-7 place-items-center rounded-full bg-paper/12 font-mono text-xs font-semibold text-paper">
-              L
-            </span>
-          }
+          mark={<SpecimenMark letter="L" />}
         />
       }
       foot={
@@ -324,13 +319,13 @@ function SpecimenRail({ label, collapsed = false }: { label: string; collapsed?:
       }
     >
       <NavGroup heading="Library">
-        <NavLink render={<Link href="/components#the-rail" />} icon="reports" current="true">
+        <NavLink render={<Link href="/components#the-rail" />} icon="library" current="true">
           Library
         </NavLink>
-        <NavLink href="#the-rail" icon="tasks">
+        <NavLink href="#the-rail" icon="calls">
           Calls
         </NavLink>
-        <NavLink href="#the-rail" icon="myTasks">
+        <NavLink href="#the-rail" icon="dashboard">
           Dashboard
         </NavLink>
       </NavGroup>
@@ -338,7 +333,7 @@ function SpecimenRail({ label, collapsed = false }: { label: string; collapsed?:
         <NavLink href="#the-rail" icon="people">
           Users
         </NavLink>
-        <NavLink href="#the-rail" icon="review">
+        <NavLink href="#the-rail" icon="audit">
           Audit logs
         </NavLink>
       </NavGroup>
