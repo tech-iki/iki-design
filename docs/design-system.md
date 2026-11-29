@@ -2051,10 +2051,17 @@ Stroke-only in `currentColor` with round caps (one dot, in the key's bow, is a
 fill: a half-pixel stroked circle disappears at 16px), so a glyph weighs the
 same as the text beside it and works on both the navy rail and a light hover.
 Every one is `aria-hidden`; the control around it carries the name. The
-vocabulary is forty-eight names: the twenty-six glyphs Work OS drew by hand
+vocabulary is sixty-one names: the twenty-six glyphs Work OS drew by hand
 (the plan counted twenty-seven; the Google sign-in mark is a logo, not a
 glyph), the nine unicode characters it used as stand-ins (✕ ✓ ● ◇ ↑ ↓ ← → ↗),
-and thirteen common roles, the four chevrons among them. Two judgements are kept
+thirteen common roles, the four chevrons among them, and thirteen for the
+Digital Library (#34). Eleven of those are its rail at 20px — `library`,
+`calls`, `callsAdmin`, `dashboard`, `submissions`, `editorialQueue`,
+`committee`, `resources`, `journalIssues`, `accessRequests`, `audit` — and two
+are 16px: `restricted` (needs sign-in, a padlock) and `trusted` (verified or
+peer-reviewed, a shield with a tick). The issue suggested `calendar-cog` for
+`callsAdmin`; it was refused under the no-cog rule below, and `calendar-clock`
+draws it instead. Two judgements are kept
 from the hand-drawn set and now held by test: Settings is two sliders rather
 than a cog, because a cog's teeth turn to fuzz at 20px on navy; the drop action
 is an arrow into an open tray rather than a bin, because a bin would promise a

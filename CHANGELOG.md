@@ -91,6 +91,22 @@ token or class is a major.
     already held, named in a comment in `ui-contrast.ts`. No new icon.
   - The showcase's `/components` draws each, with Next's `Link` through
     `render`.
+- Thirteen icon names for the Digital Library (#34), all Lucide drawings
+  through `scripts/build-icons.ts`; the forty-eight existing names are
+  unchanged, so the vocabulary is now sixty-one. At 20px for the rail:
+  `library` (library-big), `calls` (megaphone), `callsAdmin`
+  (calendar-clock), `dashboard` (layout-dashboard), `submissions` (file-up),
+  `editorialQueue` (list-todo), `committee` (landmark), `resources`
+  (folder-open), `journalIssues` (book-copy), `accessRequests` (user-plus),
+  `audit` (scroll-text). At 16px: `restricted` (lock-keyhole, needs sign-in)
+  and `trusted` (shield-check, verified or peer-reviewed). Three mappings
+  differ from the issue: the issue's `calendar-cog` for `callsAdmin` is
+  refused under the no-cog rule; the Library's `BookOpen` maps to `library`,
+  not `guide`, which means the help guide; its `FileText` maps to
+  `submissions`, not `reports`. The cog check in `icon.test.ts` now also
+  catches a cog worn as a badge, with a negative control, and a test holds
+  that no two names in the Library's rail share a drawing. The showcase's
+  `/icons` draws the Library's rail with `Rail`, `NavGroup` and `NavLink`.
 
 ### Changed
 
