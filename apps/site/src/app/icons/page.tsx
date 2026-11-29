@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
-import { ICONS, Icon, LUCIDE_VERSION, PageMain, PageTitle } from "@tech-iki/design";
+import {
+  ICONS,
+  Icon,
+  LUCIDE_VERSION,
+  NavButton,
+  NavGroup,
+  NavLink,
+  PageMain,
+  PageTitle,
+  Rail,
+  RailBrand,
+} from "@tech-iki/design";
 import { CodeBlock } from "@/components/code-block";
 import { Mono } from "@/components/rich";
 import { P, Section } from "@/components/section";
+import { Specimen } from "@/components/specimen";
+import { SpecimenMark, specimenRailClass } from "@/components/specimen-rail";
 
 export const metadata: Metadata = {
   title: "Icons",
@@ -53,6 +66,54 @@ function Grid({ items, onNavy }: { items: Entry[]; onNavy: boolean }) {
   );
 }
 
+/**
+ * The Digital Library's rail (#34), drawn with the package's own Rail, NavGroup
+ * and NavLink at 20px. As on `/components`, the specimen drops the rail's
+ * sticky full-height frame (`specimenRailClass`), its links go nowhere but
+ * this section, and the current one says `aria-current="true"`: the page's
+ * real current link is in the site's own rail. Group headings are `<h4>`, under the specimen's `<h3>`.
+ * The system admin sees all thirteen destinations, the most any role does.
+ */
+function LibraryRail({ label, collapsed = false }: { label: string; collapsed?: boolean }) {
+  return (
+    <Rail
+      label={label}
+      collapsed={collapsed}
+      className={specimenRailClass("tall")}
+      brand={
+        <RailBrand
+          name="IKI Digital Library"
+          href="#library-rail"
+          mark={<SpecimenMark letter="L" />}
+        />
+      }
+      foot={<NavButton icon="signOut">Sign out</NavButton>}
+    >
+      <NavGroup heading="Library" headingLevel={4}>
+        <NavLink href="#library-rail" icon="library">Library</NavLink>
+        <NavLink href="#library-rail" icon="calls">Calls</NavLink>
+        <NavLink href="#library-rail" icon="dashboard" current="true">Dashboard</NavLink>
+      </NavGroup>
+      <NavGroup heading="My work" headingLevel={4}>
+        <NavLink href="#library-rail" icon="submissions">Submissions</NavLink>
+        <NavLink href="#library-rail" icon="review">Reviews</NavLink>
+      </NavGroup>
+      <NavGroup heading="Editorial" headingLevel={4}>
+        <NavLink href="#library-rail" icon="editorialQueue">Editorial queue</NavLink>
+        <NavLink href="#library-rail" icon="callsAdmin">Calls admin</NavLink>
+        <NavLink href="#library-rail" icon="resources">Resources</NavLink>
+        <NavLink href="#library-rail" icon="journalIssues">Journal issues</NavLink>
+        <NavLink href="#library-rail" icon="committee">Committee queue</NavLink>
+      </NavGroup>
+      <NavGroup heading="Admin" headingLevel={4}>
+        <NavLink href="#library-rail" icon="accessRequests">Account requests</NavLink>
+        <NavLink href="#library-rail" icon="people">Users</NavLink>
+        <NavLink href="#library-rail" icon="audit">Audit logs</NavLink>
+      </NavGroup>
+    </Rail>
+  );
+}
+
 export default function IconsPage() {
   return (
     <PageMain variant="readable">
@@ -87,6 +148,29 @@ export default function IconsPage() {
           Drawn on paper and, because the rail is where they live, on navy.
         </P>
         <Grid items={rail} onNavy />
+      </Section>
+
+      <Section title="The Digital Library’s rail" id="library-rail">
+        <P>
+          Thirteen names came from the Digital Library (#34): eleven for its
+          rail at 20px and, at 16px, <Mono>restricted</Mono> for what needs
+          sign-in and <Mono>trusted</Mono> for what is verified or
+          peer-reviewed. Reviews, Users and Sign out reuse{" "}
+          <Mono>review</Mono>, <Mono>people</Mono> and <Mono>signOut</Mono>.
+          The issue suggested <Mono>calendar-cog</Mono> for{" "}
+          <Mono>callsAdmin</Mono>; a cog is refused here as it is for{" "}
+          <Mono>settings</Mono>, so it is <Mono>calendar-clock</Mono>, a call
+          being a dated window.
+        </P>
+        <Specimen
+          name="the system admin’s rail, wide and collapsed, at 20px on navy"
+          note="The package’s Rail, NavGroup and NavLink, as an app would use them. Collapsed, each glyph is the only cue a sighted reader has; the label stays the accessible name."
+        >
+          <div className="flex flex-wrap items-start gap-4">
+            <LibraryRail label="Example Digital Library rail" />
+            <LibraryRail label="Example Digital Library rail, collapsed" collapsed />
+          </div>
+        </Specimen>
       </Section>
 
       <Section title="16px, rows and inline">

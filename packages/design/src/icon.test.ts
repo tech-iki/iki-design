@@ -26,6 +26,16 @@ const render = (name: IconName) => renderToStaticMarkup(createElement(Icon, { na
 const attr = (html: string, key: string) => html.match(new RegExp(`\\s${key}="([^"]*)"`))?.[1];
 const firstOfSize = (size: 16 | 20) => entries.find(([, v]) => v.size === size)![0];
 
+/** A cog anywhere in a source name, alone or as a badge (`calendar-cog`): the §8 judgement. */
+const COG = /(^|-)(settings|cog)(-|$)/;
+
+/** The names whose drawing is a cog: the other §8 judgement, run the same way as the bin check. */
+function cogSources(map: Record<string, { source: string }>): string[] {
+  return Object.entries(map)
+    .filter(([, v]) => COG.test(v.source))
+    .map(([name]) => name);
+}
+
 /** The names whose drawing is a bin: the §8 judgement, as a function so a control can run it. */
 function binSources(map: Record<string, { source: string }>): string[] {
   return Object.entries(map)
@@ -54,8 +64,39 @@ describe("the vocabulary", () => {
     expect(ICONS.drop.source).toBe("download");
     for (const [name, { source }] of entries) {
       expect(["trash", "trash-2"], `${name} draws ${source}`).not.toContain(source);
-      expect(source, `${name} draws ${source}`).not.toMatch(/^(settings|cog)/);
+      expect(source, `${name} draws ${source}`).not.toMatch(COG);
     }
+  });
+
+  it("negative control: the cog check catches a cog worn as a badge", () => {
+    const fake = { ...ICONS, callsAdmin: { ...ICONS.callsAdmin, source: "calendar-cog" } };
+    expect(cogSources(ICONS)).toEqual([]);
+    expect(cogSources(fake)).toEqual(["callsAdmin"]);
+  });
+
+  // The Digital Library's rail and gate (#34): each name at the one size its consumer uses.
+  it.each([
+    ["library", 20],
+    ["calls", 20],
+    ["callsAdmin", 20],
+    ["dashboard", 20],
+    ["submissions", 20],
+    ["editorialQueue", 20],
+    ["committee", 20],
+    ["resources", 20],
+    ["journalIssues", 20],
+    ["accessRequests", 20],
+    ["audit", 20],
+    ["restricted", 16],
+    ["trusted", 16],
+  ] as const)("has %s at %ipx", (name, size) => {
+    expect(ICONS[name].size).toBe(size);
+  });
+
+  it("keeps the hard pairs apart: no two Library rail names share a drawing", () => {
+    const library = ["library", "calls", "callsAdmin", "dashboard", "submissions", "editorialQueue", "committee", "resources", "journalIssues", "accessRequests", "audit", "review", "people", "signOut", "sidebar"] as const;
+    const sources = library.map((n) => ICONS[n].source);
+    expect(new Set(sources).size).toBe(sources.length);
   });
 
   it("gives every icon at least one node and a meaning", () => {
