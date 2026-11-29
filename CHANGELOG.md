@@ -8,6 +8,24 @@ token or class is a major.
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-01
+
+Navigation as components: the app shell (`SkipLink`, `Rail`, `RailBrand`, `NavGroup`,
+`NavLink`, `NavButton` and `isActivePath`, #19, #23), with a router-link `render` prop
+on every link, and `Pagination`, `PrevNextNav`, `ViewSwitch` and `BackLink` as links
+(#20, #22); and thirteen icon names for the Digital Library's rail and gate pages
+(#34). A minor: it adds exports and changes no existing name or value.
+
+> **For a consumer upgrading from 0.6.0: what you will see.** Nothing an existing
+> consumer renders changes: `PageMain`'s id is still `main-content`, and the
+> forty-eight icon names are unchanged.
+>
+> - `TOKEN_PAIRS` has more entries, the rail's among them, so a consumer that
+>   iterates it asserts more pairs.
+> - The icon vocabulary (`ICONS`) lists sixty-one names, not forty-eight.
+> - `IconName` gains thirteen members. An exhaustive `Record<IconName, …>` or
+>   `switch` over it must add the cases.
+
 ### Added
 
 - `SkipLink`, `Rail`, `RailBrand`, `NavGroup`, `NavLink` and `NavButton`:
