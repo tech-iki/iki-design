@@ -8,7 +8,7 @@ token or class is a major.
 
 ## [Unreleased]
 
-## [0.7.0] — 2026-12-01
+## [0.7.0] — 2026-11-29
 
 Navigation as components: the app shell (`SkipLink`, `Rail`, `RailBrand`, `NavGroup`,
 `NavLink`, `NavButton` and `isActivePath`, #19, #23), with a router-link `render` prop
@@ -20,8 +20,8 @@ on every link, and `Pagination`, `PrevNextNav`, `ViewSwitch` and `BackLink` as l
 > consumer renders changes: `PageMain`'s id is still `main-content`, and the
 > forty-eight icon names are unchanged.
 >
-> - `TOKEN_PAIRS` has more entries, the rail's among them, so a consumer that
->   iterates it asserts more pairs.
+> - `TOKEN_PAIRS` gains the rail's five pairs, so a consumer that iterates it
+>   asserts more pairs.
 > - The icon vocabulary (`ICONS`) lists sixty-one names, not forty-eight.
 > - `IconName` gains thirteen members. An exhaustive `Record<IconName, …>` or
 >   `switch` over it must add the cases.
@@ -44,7 +44,8 @@ on every link, and `Pagination`, `PrevNextNav`, `ViewSwitch` and `BackLink` as l
   `focusRing` on a paper shadow, so the ring holds 5.19:1 over the navy rail.
   The rail is `h-dvh`, so iOS Safari's toolbar never covers the foot, and
   hides its scrollbar where it is 56px wide. `NavGroup` takes `headingLevel`
-  (2 to 6); the links and `NavButton` take a `ref`. None of the shell depends
+  (2 to 6); the links and `NavButton` take a `ref`. The type `NavIcon` (an
+  `IconName` or an element) is exported for an app's own nav data. None of the shell depends
   on Tailwind's Preflight (#33): each string resets the defaults it would
   otherwise inherit. A group, or a foot, with nothing in it renders nothing.
   Every item keeps the 44px floor at every width, where Work OS's rail
@@ -107,6 +108,8 @@ on every link, and `Pagination`, `PrevNextNav`, `ViewSwitch` and `BackLink` as l
     block, with the list and underline resets spelled out for a consumer
     without Preflight. No new token and no new `TOKEN_PAIRS` entry: every colour is a pair
     already held, named in a comment in `ui-contrast.ts`. No new icon.
+  - The types `CurrentMark` (`"page"` or `"true"`), `PrevNextTarget` and
+    `ViewSwitchView` are exported for an app's own data.
   - The showcase's `/components` draws each, with Next's `Link` through
     `render`.
 - Thirteen icon names for the Digital Library (#34), all Lucide drawings
