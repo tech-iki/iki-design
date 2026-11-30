@@ -49,11 +49,14 @@ function pendingForm(children: ReactNode): ReactNode {
 
 /**
  * A pending button's click: cancelled, so a submit button does not submit its
- * form, and not passed on. Enter and Space on a focused button, and implicit
- * submission from a field of its form, all arrive here as a click.
+ * form, and stopped, so an ancestor's `onClick` does not see it either — a
+ * disabled button's click never reached one. Enter and Space on a focused
+ * button, and implicit submission from a field of its form, all arrive here
+ * as a click.
  */
 function refuseActivation(event: MouseEvent<HTMLButtonElement>): void {
   event.preventDefault();
+  event.stopPropagation();
 }
 
 /**
@@ -75,7 +78,9 @@ function refuseActivation(event: MouseEvent<HTMLButtonElement>): void {
  * cannot be activated: every activation — a click, Enter, Space, and the
  * click a form's implicit submission dispatches on its default button — is a
  * `click` event, and a pending button cancels it (`preventDefault()`, so a
- * `type="submit"` button does not submit) and does not call `onClick`. The
+ * `type="submit"` button does not submit), stops it (`stopPropagation()`, so
+ * an ancestor's `onClick` does not run, as it did not for `disabled`) and does
+ * not call `onClick`. The
  * look is the class string's `aria-disabled:` variant, the same 50% as
  * `disabled:`. A caller's own `disabled` still sets the attribute.
  *

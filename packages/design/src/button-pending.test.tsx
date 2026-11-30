@@ -152,6 +152,42 @@ describe("a pending Button cannot be activated (iki-digital-library issue 131)",
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  describe("an ancestor's onClick", () => {
+    function inRow(pending: boolean) {
+      const onRowClick = vi.fn();
+      const onClick = vi.fn();
+      render(
+        // A clickable row around the button, as a table row with an action can be.
+        <div onClick={onRowClick}>
+          <Button pending={pending} onClick={onClick}>
+            Save
+          </Button>
+        </div>,
+      );
+      return { onRowClick, onClick };
+    }
+
+    it("the control: is called when the button is not pending", async () => {
+      const { onRowClick, onClick } = inRow(false);
+      await userEvent.setup().click(screen.getByRole("button"));
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onRowClick).toHaveBeenCalledTimes(1);
+    });
+
+    it.each(["click", "Enter", "Space"] as const)("is not called while pending: %s", async (path) => {
+      const { onRowClick, onClick } = inRow(true);
+      const user = userEvent.setup();
+      const button = screen.getByRole("button");
+      if (path === "click") await user.click(button);
+      else {
+        button.focus();
+        await user.keyboard(path === "Enter" ? "{Enter}" : " ");
+      }
+      expect(onClick).not.toHaveBeenCalled();
+      expect(onRowClick).not.toHaveBeenCalled();
+    });
+  });
+
   it("activates again once it is no longer pending", async () => {
     const { user, onClick, onSubmit, rerender } = setup({ type: "submit", pending: true });
     await user.click(screen.getByRole("button"));

@@ -23,9 +23,9 @@ token or class is a major.
 >   reaches a pending button; add `[aria-disabled="true"]` beside it. The
 >   package's own strings already do, so a pending button looks as it did.
 > - **Handlers.** A pending button now receives focus and key events. Its
->   activation is refused — the click is cancelled and `onClick` is not called —
->   but `onKeyDown`, `onFocus` and the like still reach your code, and a click on
->   it now bubbles to an ancestor's `onClick`, as a disabled one's did not.
+>   activation is refused — the click is cancelled, `onClick` is not called and
+>   the click does not reach an ancestor's `onClick`, as a disabled one's did
+>   not — but `onKeyDown`, `onFocus` and the like still reach your code.
 > - **Server Components.** `Button` now carries `"use client"`. A Server
 >   Component still renders it with serialisable props (strings, elements, a
 >   Server Action as `formAction`); it ships to the browser as the overlays do.
@@ -37,8 +37,9 @@ token or class is a major.
   tab order while its action runs (tech-iki/iki-digital-library#131). It still
   cannot be activated: a click, Enter, Space, and the click a form's implicit
   submission dispatches on its default button are cancelled with
-  `preventDefault()`, so a `type="submit"` button does not submit, and the
-  caller's `onClick` is not called. `aria-busy="true"` and the pending label are
+  `preventDefault()`, so a `type="submit"` button does not submit, and stopped
+  with `stopPropagation()`, so neither the caller's `onClick` nor an ancestor's
+  is called. `aria-busy="true"` and the pending label are
   unchanged, and a caller's own `disabled` still sets the attribute.
 - `Button` is a Client Component (`"use client"`): the pending refusal is a click
   handler, which a Server Component cannot give an element.

@@ -1036,8 +1036,9 @@ tech-iki/iki-digital-library#131). So while `pending`:
 - it stays focusable and in the tab order, and focus does not move;
 - it cannot be activated: a click, Enter, Space, and the click a form's
   implicit submission dispatches on its default button (Enter in a text field)
-  are all cancelled with `preventDefault()`, and the caller's `onClick` is not
-  called, so a `type="submit"` button does not submit its form;
+  are all cancelled with `preventDefault()`, so a `type="submit"` button does
+  not submit its form, and stopped with `stopPropagation()`, so neither the
+  caller's `onClick` nor an ancestor's is called, as with `disabled`;
 - it says it is busy: `aria-busy="true"` and the verb with an ellipsis;
 - it is a Client Component, because the refusal is a click handler and a
   Server Component cannot give an element a function; a Server Component
