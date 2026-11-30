@@ -1,22 +1,11 @@
 // @vitest-environment jsdom
 /**
- * A pending `Button` keeps keyboard focus and cannot be activated
- * (tech-iki/iki-digital-library #131).
- *
- * The button used to be `disabled` while pending, and a focused button that
- * turns `disabled` drops focus to `<body>`: after Save, a keyboard user began
- * again from the top of the page (WCAG 2.4.3). It is now `aria-disabled`, so
- * it keeps focus and its place in the tab order, and it refuses activation
- * itself. Every path a user has to activate a button is driven here through
- * user-event in a DOM — a click, Enter, Space, and the implicit submission
- * Enter in a text field performs — and each is run once on a button that is
- * not pending, as the control, so a path that does nothing in jsdom cannot
- * pass by doing nothing.
- *
- * What jsdom cannot show is the bug itself: it does not run the focus-fixup
- * step, so a focused button set `disabled` keeps `document.activeElement`
- * there. The loss was confirmed in Chromium (#131); what is held here is that
- * a pending button is never `disabled`, and stays the focused element.
+ * The pending `Button` rule of design-system §8 "A pending button keeps
+ * focus", held path by path. Each activation path also runs on a button that
+ * is not pending, as the control, so a path jsdom does not implement cannot
+ * pass by doing nothing. jsdom does not run the focus-fixup step, so the bug
+ * itself (focus to `<body>`) is not reproducible here; what is held is that a
+ * pending button is never `disabled` and stays the focused element.
  */
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -214,5 +203,13 @@ describe("a pending Button looks as a disabled one does", () => {
     expect(disabled.length).toBeGreaterThan(0);
     for (const token of disabled) expect(tokens, token).toContain(`aria-${token}`);
     expect(tokens.filter((token) => token.startsWith("aria-disabled:"))).toHaveLength(disabled.length);
+  });
+
+  // Under forced colours the browser draws a disabled button's text and border
+  // in GrayText; an aria-disabled one keeps CanvasText unless told.
+  it.each(Object.entries(VARIANTS))("%s draws GrayText text and border when aria-disabled under forced colours", (_name, classString) => {
+    const tokens = classString.split(" ");
+    expect(tokens).toContain("forced-colors:aria-disabled:text-[GrayText]");
+    expect(tokens).toContain("forced-colors:aria-disabled:border-[GrayText]");
   });
 });

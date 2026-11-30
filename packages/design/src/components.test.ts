@@ -114,8 +114,7 @@ describe("Button", () => {
     expect(html(createElement(Button, { type: "submit", children: "Save" }))).toContain('type="submit"');
   });
 
-  // iki-digital-library #131: `aria-disabled`, not `disabled`, so focus stays
-  // on the button. That it cannot be activated is held in button-pending.test.tsx.
+  // §8 "A pending button keeps focus"; the activation paths are in button-pending.test.tsx.
   it("pending sets aria-disabled and aria-busy, not disabled, and gives the verb its ellipsis", () => {
     const markup = html(createElement(Button, { pending: true, children: "Save" }));
     expect(markup).not.toMatch(/<button[^>]* disabled=""/);

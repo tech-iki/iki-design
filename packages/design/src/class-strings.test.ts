@@ -147,7 +147,7 @@ describe("a file input is the field with the subtle button's button (#39)", () =
   it("draws the browser's button with the subtle button's border, padding, size and hover", () => {
     const file = classes.fileFieldClass.split(" ");
     for (const token of classes.subtleButtonClass.split(" ")) {
-      if (["min-h-11", "min-w-11", "md:min-h-0", "md:min-w-0"].includes(token) || token.startsWith("focus-visible:") || token.startsWith("disabled:") || token.startsWith("aria-disabled:")) continue;
+      if (["min-h-11", "min-w-11", "md:min-h-0", "md:min-w-0"].includes(token) || token.startsWith("focus-visible:") || token.startsWith("disabled:") || token.includes("aria-disabled:")) continue;
       expect(file, token).toContain(token.startsWith("hover:") ? `hover:file:${token.slice(6)}` : `file:${token}`);
     }
   });
@@ -188,21 +188,20 @@ describe("a panel of 44px rows can still reach its last row", () => {
  * The five button strings that shipped in 0.5.0, written out. A consumer
  * pinned to a minor renders the same pixels from every one of these, so a change
  * to one is a visible change here, not a quiet one (a new variant, #37, was added
- * beside them and moved none). Each gained `aria-disabled:opacity-50` beside its
- * `disabled:opacity-50` for the pending `Button` (iki-digital-library #131): it
- * draws only on an element that carries `aria-disabled="true"`, so a button
- * without that attribute renders as it did.
+ * beside them and moved none). Each gained the pending look's `aria-disabled:`
+ * tokens (§8 "A pending button keeps focus"), which draw only on an element
+ * with `aria-disabled="true"`.
  */
 describe("the existing button strings are held literally", () => {
   const touch = "min-h-11 min-w-11 md:min-h-0 md:min-w-0";
   const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-deep";
 
   it.each([
-    ["primaryButtonClass", `${touch} rounded-md bg-teal-deep px-3 py-2 text-sm font-semibold text-paper hover:bg-navy disabled:opacity-50 aria-disabled:opacity-50 ${ring}`],
-    ["subtleButtonClass", `${touch} rounded-md border border-grid-strong px-2.5 py-1.5 text-xs text-ink hover:bg-teal-soft disabled:opacity-50 aria-disabled:opacity-50 ${ring}`],
-    ["warnButtonClass", `${touch} rounded-md border border-warm-fg/70 px-2.5 py-1.5 text-xs text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 ${ring}`],
-    ["iconButtonClass", `${touch} inline-flex items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-teal-soft hover:text-ink disabled:opacity-50 aria-disabled:opacity-50 ${ring}`],
-    ["warnIconButtonClass", `${touch} inline-flex items-center justify-center rounded-md p-1.5 text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 ${ring}`],
+    ["primaryButtonClass", `${touch} rounded-md bg-teal-deep px-3 py-2 text-sm font-semibold text-paper hover:bg-navy disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] ${ring}`],
+    ["subtleButtonClass", `${touch} rounded-md border border-grid-strong px-2.5 py-1.5 text-xs text-ink hover:bg-teal-soft disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] ${ring}`],
+    ["warnButtonClass", `${touch} rounded-md border border-warm-fg/70 px-2.5 py-1.5 text-xs text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] ${ring}`],
+    ["iconButtonClass", `${touch} inline-flex items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-teal-soft hover:text-ink disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] ${ring}`],
+    ["warnIconButtonClass", `${touch} inline-flex items-center justify-center rounded-md p-1.5 text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] ${ring}`],
   ])("%s", (name, expected) => {
     expect((classes as Record<string, string>)[name]).toBe(expected);
   });

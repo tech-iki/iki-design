@@ -47,13 +47,7 @@ function pendingForm(children: ReactNode): ReactNode {
   return `${children.replace(/\.$/, "")}…`;
 }
 
-/**
- * A pending button's click: cancelled, so a submit button does not submit its
- * form, and stopped, so an ancestor's `onClick` does not see it either — a
- * disabled button's click never reached one. Enter and Space on a focused
- * button, and implicit submission from a field of its form, all arrive here
- * as a click.
- */
+/** A pending button's click, refused: design-system §8 "A pending button keeps focus". */
 function refuseActivation(event: MouseEvent<HTMLButtonElement>): void {
   event.preventDefault();
   event.stopPropagation();
@@ -70,24 +64,8 @@ function refuseActivation(event: MouseEvent<HTMLButtonElement>): void {
  * it otherwise; and the **pending** state — the verb with an ellipsis, the
  * button at 50% opacity, `aria-busy` so a screen reader hears that something
  * is happening (§8, "a refused action costs the click, not the page").
- *
- * A pending button is `aria-disabled`, not `disabled` (iki-digital-library
- * #131): the browser drops focus to `<body>` from a focused button that turns
- * `disabled`, so a keyboard user who pressed Save started again from the top
- * of the page (WCAG 2.4.3). It stays focusable and in the tab order, and it
- * cannot be activated: every activation — a click, Enter, Space, and the
- * click a form's implicit submission dispatches on its default button — is a
- * `click` event, and a pending button cancels it (`preventDefault()`, so a
- * `type="submit"` button does not submit), stops it (`stopPropagation()`, so
- * an ancestor's `onClick` does not run, as it did not for `disabled`) and does
- * not call `onClick`. The
- * look is the class string's `aria-disabled:` variant, the same 50% as
- * `disabled:`. A caller's own `disabled` still sets the attribute.
- *
- * That refusal is a click handler, and a Server Component cannot hand a
- * function to an element, so this file is a Client Component (`"use client"`):
- * a Server Component still renders it, with any serialisable props, as it
- * renders the overlays.
+ * Pending is `aria-disabled`, not `disabled`, and that is why this file is a
+ * Client Component: design-system §8 "A pending button keeps focus".
  *
  * `pendingLabel` names the form when the verb changes shape
  * ("Sign in" → "Signing in…"); without it a string child gains the ellipsis,

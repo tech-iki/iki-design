@@ -399,7 +399,7 @@ export default function ComponentsPage() {
         </Specimen>
         <Specimen
           name="pending, disabled"
-          note="`pending` sets `aria-disabled` and `aria-busy` and shows the verb in progress: a string child “Save” becomes “Save…”, and `pendingLabel` overrides it. It is not `disabled`, so a focused button keeps focus and stays in the tab order, and it refuses every click, Enter, Space and form submission. A plain `disabled` keeps its label and leaves the tab order."
+          note="`pending` shows the verb in progress: a string child “Save” becomes “Save…”, and `pendingLabel` overrides it. It is `aria-disabled`, not `disabled`, so it keeps focus; the rule is §8 “A pending button keeps focus”. A plain `disabled` keeps its label."
         >
           <Button pending>Save</Button>
           <Button pending pendingLabel="Sending invitation…">
