@@ -18,8 +18,7 @@ note below lists.
 > **For a consumer upgrading from 0.7.0: a pending `Button` is no longer
 > `disabled`.** It is `aria-disabled` and keeps keyboard focus
 > (tech-iki/iki-digital-library#131); why, and exactly what it refuses, is in
-> design-system §8 "A pending button keeps focus". A minor under the 0.y.z rules.
-> What you may need to update:
+> design-system §8 "A pending button keeps focus". What you may need to update:
 >
 > - **Tests.** `toBeDisabled()`, `.disabled` and `:disabled` no longer match a
 >   pending button; assert `aria-disabled="true"` or `aria-busy="true"`. A test
@@ -32,7 +31,12 @@ note below lists.
 >   ancestor's React `onClick`, but a native `addEventListener("click")` on an
 >   ancestor still receives it.
 > - **Server Components.** `Button` carries `"use client"`; a Server Component
->   still renders it with serialisable props.
+>   still renders it with serialisable props. In a Next app it, and the class
+>   strings it imports, now ship in the client bundle.
+> - **Your own `aria-disabled` elements.** An element of yours on these class
+>   strings that already sets `aria-disabled="true"` (a link drawn as a button,
+>   a Base UI trigger on `popoverTriggerClass` or `menuTriggerClass`) now draws
+>   dimmed, and in GrayText under forced colours.
 
 ### Changed
 
@@ -46,7 +50,7 @@ note below lists.
   `aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText]
   forced-colors:aria-disabled:border-[GrayText]`, the disabled look for an
   element with `aria-disabled="true"`, including under forced colours. Nothing
-  else they draw changes. `primaryLinkButtonClass`, `subtleLinkButtonClass`,
+  else they draw changes for an element without `aria-disabled`. `primaryLinkButtonClass`, `subtleLinkButtonClass`,
   `popoverTriggerClass` and `menuTriggerClass`, built on them, carry it too.
 
 ## [0.7.0] — 2026-11-29
