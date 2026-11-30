@@ -3,8 +3,8 @@
  *
  * The overlays and the phase 2 components on Base UI (Tooltip, Tabs,
  * Combobox) use state, effects and Base UI, so they carry
- * `"use client";`; everything else in `src/components` stays a Server
- * Component. The set is compared whole, so a new client file fails here until
+ * `"use client";`, and so does `Button` (§8 "A pending button keeps
+ * focus"); everything else in `src/components` stays a Server Component. The set is compared whole, so a new client file fails here until
  * it is added on purpose, and a stray directive on a server file fails too.
  * Base UI must stay an implementation detail (ADR 0002): nothing of it is
  * re-exported, and it is imported by subpath only.
@@ -17,6 +17,7 @@ import { describe, expect, it } from "vitest";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const COMPONENTS = join(HERE, "components");
 const CLIENT = [
+  "button.tsx",
   "combobox.tsx",
   "disclosure.tsx",
   "drawer.tsx",

@@ -95,3 +95,24 @@ document and in the `Disclosure` component's own comment; the CHANGELOG for
   to until it is gone.
 - A future primitive (Tooltip, Tabs, Combobox — plan phase 2) follows the same
   rule: subpath import, package-owned wrapper, nothing re-exported.
+
+## Amendment, 30 November 2026: `Button` leaves the server-safe set
+
+The text above is left as decided. Where it says the nine components that
+predate this decision "stay server-safe" and "are not affected", `Button` is
+no longer among them: from 30 November 2026 `button.tsx` carries
+`"use client"`, because of tech-iki/iki-digital-library#131. It uses no Base UI;
+the rule in this ADR for Base UI is unchanged, and the other eight stay
+server-safe.
+
+A pending `Button` used to set the native `disabled` attribute, and a focused
+button that turns `disabled` drops focus to `<body>` (WCAG 2.4.3). It is now
+`aria-disabled`, which keeps focus but leaves the button activatable, so the
+component has to refuse activation itself: a click handler that cancels the
+click, which is also what Enter, Space and a form's implicit submission
+dispatch. A Server Component cannot give an element a function, and nothing
+without one stops implicit submission — switching `type`, a `form` attribute
+that points nowhere, and `pointer-events` were each tried in Chromium, Firefox
+and WebKit in the review of tech-iki/iki-design#54, and each let it through. Hence the directive. The full rule is
+design-system §8 "A pending button keeps focus"; the client list is held by
+`client-directive.test.ts` and §13's table.

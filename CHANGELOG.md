@@ -8,6 +8,40 @@ token or class is a major.
 
 ## [Unreleased]
 
+> **For a consumer upgrading from 0.7.0: a pending `Button` is no longer
+> `disabled`.** It is `aria-disabled` and keeps keyboard focus
+> (tech-iki/iki-digital-library#131); why, and exactly what it refuses, is in
+> design-system §8 "A pending button keeps focus". A minor under the 0.y.z rules.
+> What you may need to update:
+>
+> - **Tests.** `toBeDisabled()`, `.disabled` and `:disabled` no longer match a
+>   pending button; assert `aria-disabled="true"` or `aria-busy="true"`. A test
+>   that tabs past a pending button now stops on it. A caller's own `disabled`
+>   is unchanged.
+> - **CSS.** A rule of your own on `button:disabled` no longer reaches a pending
+>   button; add `[aria-disabled="true"]` beside it.
+> - **Handlers.** A pending button receives focus and key events (`onKeyDown`,
+>   `onFocus`). Its click is cancelled and reaches neither its `onClick` nor an
+>   ancestor's React `onClick`, but a native `addEventListener("click")` on an
+>   ancestor still receives it.
+> - **Server Components.** `Button` carries `"use client"`; a Server Component
+>   still renders it with serialisable props.
+
+### Changed
+
+- `Button` with `pending` sets `aria-disabled="true"`, not `disabled`, and
+  refuses activation itself; it is a Client Component (`"use client"`) for that
+  reason (§8; tech-iki/iki-digital-library#131). Its click is stopped for React
+  `onClick` handlers, the caller's and an ancestor's; native listeners still
+  receive it.
+- `primaryButtonClass`, `subtleButtonClass`, `warnButtonClass`,
+  `destructiveButtonClass`, `iconButtonClass` and `warnIconButtonClass` each gain
+  `aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText]
+  forced-colors:aria-disabled:border-[GrayText]`, the disabled look for an
+  element with `aria-disabled="true"`, including under forced colours. Nothing
+  else they draw changes. `primaryLinkButtonClass`, `subtleLinkButtonClass`,
+  `popoverTriggerClass` and `menuTriggerClass`, built on them, carry it too.
+
 ## [0.7.0] — 2026-11-29
 
 Navigation as components: the app shell (`SkipLink`, `Rail`, `RailBrand`, `NavGroup`,

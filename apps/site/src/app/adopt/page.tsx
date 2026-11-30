@@ -164,10 +164,12 @@ export default function AdoptPage() {
           The components come from the package root, with the tones, the class
           strings and the contrast arithmetic. Most are server-safe and ship no
           client JavaScript. The overlays, <Mono>Tooltip</Mono>,{" "}
-          <Mono>Tabs</Mono> and <Mono>Combobox</Mono> carry{" "}
+          <Mono>Tabs</Mono>, <Mono>Combobox</Mono> and <Mono>Button</Mono>{" "}
+          (whose pending state refuses clicks) carry{" "}
           <Mono>&quot;use client&quot;</Mono>, so a Server Component can render
           them but they are shipped to the browser; all of them except{" "}
-          <Mono>Disclosure</Mono> are built on Base UI.{" "}
+          <Mono>Disclosure</Mono> and <Mono>Button</Mono> are built on Base
+          UI.{" "}
           <Link href="/components" className={linkClass}>
             Components
           </Link>

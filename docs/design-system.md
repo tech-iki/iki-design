@@ -893,12 +893,12 @@ touchTarget          min-h-11 min-w-11 md:min-h-0 md:min-w-0
 focusRing            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-deep
 focusRingOnNavy      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper
 
-primaryButtonClass   {touchTarget} rounded-md bg-teal-deep px-3 py-2 text-sm font-semibold text-paper hover:bg-navy disabled:opacity-50 {focusRing}
-subtleButtonClass    {touchTarget} rounded-md border border-grid-strong px-2.5 py-1.5 text-xs text-ink hover:bg-teal-soft disabled:opacity-50 {focusRing}
-warnButtonClass      {touchTarget} rounded-md border border-warm-fg/70 px-2.5 py-1.5 text-xs text-warm-fg hover:bg-warm-bg disabled:opacity-50 {focusRing}
-destructiveButtonClass  {touchTarget} rounded-md border border-health-overdue-fg bg-health-overdue-fg px-3 py-2 text-sm font-semibold text-paper hover:bg-health-overdue-bg hover:text-health-overdue-fg disabled:opacity-50 {focusRing}
-iconButtonClass      {touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-teal-soft hover:text-ink disabled:opacity-50 {focusRing}
-warnIconButtonClass  {touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-warm-fg hover:bg-warm-bg disabled:opacity-50 {focusRing}
+primaryButtonClass   {touchTarget} rounded-md bg-teal-deep px-3 py-2 text-sm font-semibold text-paper hover:bg-navy disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] {focusRing}
+subtleButtonClass    {touchTarget} rounded-md border border-grid-strong px-2.5 py-1.5 text-xs text-ink hover:bg-teal-soft disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] {focusRing}
+warnButtonClass      {touchTarget} rounded-md border border-warm-fg/70 px-2.5 py-1.5 text-xs text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] {focusRing}
+destructiveButtonClass  {touchTarget} rounded-md border border-health-overdue-fg bg-health-overdue-fg px-3 py-2 text-sm font-semibold text-paper hover:bg-health-overdue-bg hover:text-health-overdue-fg disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] {focusRing}
+iconButtonClass      {touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-teal-soft hover:text-ink disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] {focusRing}
+warnIconButtonClass  {touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] {focusRing}
 primaryLinkButtonClass  {primaryButtonClass} inline-flex items-center justify-center no-underline
 subtleLinkButtonClass   {subtleButtonClass} inline-flex items-center justify-center no-underline
 linkClass            text-teal-deep underline hover:text-navy rounded-xs {focusRing}
@@ -1018,7 +1018,7 @@ Button variant=warn      {warnButtonClass}
 Button variant=destructive  {destructiveButtonClass}
 Button variant=icon      {iconButtonClass}
 Button variant=warnIcon  {warnIconButtonClass}
-  pending                disabled, aria-busy, the verb with an ellipsis: "Save" → "Save…", or pendingLabel
+  pending                aria-disabled (not disabled), aria-busy, the verb with an ellipsis: "Save" → "Save…", or pendingLabel
 ```
 
 A string child that already ends in an ellipsis, the character or three full
@@ -1027,10 +1027,48 @@ exactly as given, with no ellipsis added. `ref` is accepted like any other prop
 of `<button>` (a plain prop in React 19), so a caller can move focus to the
 button without a cast.
 
+**A pending button keeps focus.** This is the one place the reasoning is
+written out; the CHANGELOG, `button.tsx` and the tests point here. A pending
+`Button` is `aria-disabled="true"`, never the native `disabled` attribute,
+because a focused button that turns `disabled` loses focus to `<body>`: after
+Save, a keyboard or screen-reader user would start again from the top of the
+page (WCAG 2.4.3 Focus Order; tech-iki/iki-digital-library#131). So while
+`pending`:
+
+- **It keeps focus.** It stays focusable and in the tab order, and focus does
+  not move.
+- **It cannot be activated.** A click, Enter, Space, and the click a form's
+  implicit submission dispatches on its default button (Enter in a text field)
+  all arrive as one `click`, which the button cancels with `preventDefault()`,
+  so a `type="submit"` button does not submit its form, and stops with React's
+  `stopPropagation()`, so neither the caller's `onClick` nor an ancestor's
+  React `onClick` runs, as with `disabled`. A native listener an ancestor added
+  with `addEventListener("click", …)` still receives the refused click, already
+  cancelled; one on a disabled button's ancestor would not.
+- **It says it is busy:** `aria-busy="true"` and the verb with an ellipsis.
+- **It is a Client Component.** The refusal is a click handler, and a Server
+  Component cannot give an element a function; nothing without one blocks
+  implicit submission (switching `type`, a `form` that points nowhere and
+  `pointer-events` all let it through). A Server Component still renders it
+  (§13 "Client-only exports").
+- **It looks as a disabled button does.** Each button string carries an
+  `aria-disabled:` twin of its disabled look: `aria-disabled:opacity-50`, and
+  under forced colours, where the browser draws a disabled button's text and
+  border in the system colour `GrayText`,
+  `forced-colors:aria-disabled:text-[GrayText]` and
+  `forced-colors:aria-disabled:border-[GrayText]`. The cursor is the default on
+  both, and the hover colour is the string's own on both: a disabled button
+  takes its hover colour too.
+
+A caller's own `disabled` still sets the attribute, pending or not: a control
+that is unavailable for a reason, not busy, is `disabled`. A test or style that
+finds a pending button by `toBeDisabled()`, `.disabled` or `:disabled` should
+look for `aria-disabled="true"` or `aria-busy="true"` instead.
+
 **A refused action costs the click, not the page.** The form stays, the reason
 appears, the values are kept (#157). Pending state is the verb in progress with
-an ellipsis — "Signing in…", "Saving…", "Applying…" — and the button disabled at
-50% opacity. There are no skeletons and no spinners anywhere; a load is a
+an ellipsis — "Signing in…", "Saving…", "Applying…" — and the button at 50%
+opacity, keeping focus (above). There are no skeletons and no spinners anywhere; a load is a
 sentence in `text-ink-muted`, and a failure says so in `warm-fg`.
 
 ### Checkbox and radio
@@ -1670,7 +1708,7 @@ package's strings are these, held to the code:
 
 <!-- classes:menu -->
 ```
-menuTriggerClass  {touchTarget} rounded-md border border-grid-strong px-2.5 py-1.5 text-[11px] leading-4 text-ink hover:bg-teal-soft disabled:opacity-50 {focusRing}
+menuTriggerClass  {touchTarget} rounded-md border border-grid-strong px-2.5 py-1.5 text-[11px] leading-4 text-ink hover:bg-teal-soft disabled:opacity-50 aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:border-[GrayText] {focusRing}
 menuClass         z-50 max-h-(--available-height) overflow-y-auto rounded-md border border-grid-strong bg-paper p-1 shadow-lg outline-none
 menuItemClass     block w-full rounded px-2 py-3 text-left text-sm text-ink md:py-1 data-highlighted:bg-teal-soft aria-disabled:text-ink-muted {focusRing}
 ```
@@ -2329,14 +2367,16 @@ per-stack notes that follow.
 
 - **Client-only exports.** Every component is server-safe (no hooks, no
   directive, renders in a Server Component and in `renderToStaticMarkup`)
-  except the four overlays and the three phase 2 components on Base UI, which are built on `@base-ui/react` (ADR 0002)
-  and carry `"use client"` in their own file, preserved in `dist`. A Server
-  Component page can still render them; they are shipped to the browser. The
+  except the four overlays and the three phase 2 components on Base UI, which are built on `@base-ui/react` (ADR 0002),
+  and `Button`, whose pending state needs a click handler (§8 Buttons). Each carries `"use client"`
+  in its own file, preserved in `dist`. A Server Component page can still
+  render them, with serialisable props; they are shipped to the browser. The
   split is held by `client-directive.test.ts`.
 
   | Export | Client-only | Base UI part behind it |
   | --- | --- | --- |
-  | `Pill`, `KpiTile`, `PageTitle`, `PageMain`, `Button`, `Field`, `Notice`, `EmptyState`, `Icon`, `TableFrame`, `Checkbox`, `Radio`, `RadioGroup`, `SkipLink`, `Rail`, `RailBrand`, `NavGroup`, `NavLink`, `NavButton` | no | — |
+  | `Pill`, `KpiTile`, `PageTitle`, `PageMain`, `Field`, `Notice`, `EmptyState`, `Icon`, `TableFrame`, `Checkbox`, `Radio`, `RadioGroup`, `SkipLink`, `Rail`, `RailBrand`, `NavGroup`, `NavLink`, `NavButton` | no | — |
+  | `Button` | **yes**, unreleased | none: a click handler for the pending state |
   | `Drawer` | **yes** | Dialog |
   | `Popover` | **yes** | Popover |
   | `Menu` | **yes** | Menu |

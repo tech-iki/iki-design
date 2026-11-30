@@ -1,4 +1,6 @@
-import type { ComponentPropsWithRef, ReactNode } from "react";
+"use client";
+
+import type { ComponentPropsWithRef, MouseEvent, ReactNode } from "react";
 
 import {
   destructiveButtonClass,
@@ -45,6 +47,12 @@ function pendingForm(children: ReactNode): ReactNode {
   return `${children.replace(/\.$/, "")}…`;
 }
 
+/** A pending button's click, refused: design-system §8 "A pending button keeps focus". */
+function refuseActivation(event: MouseEvent<HTMLButtonElement>): void {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 /**
  * A button on one of the six class strings (plan of 20 October 2026, phase 0).
  *
@@ -54,9 +62,12 @@ function pendingForm(children: ReactNode): ReactNode {
  * adds is the two things every one of the 238 hand-written sites had to
  * remember: `type="button"` by default, because a button inside a form submits
  * it otherwise; and the **pending** state — the verb with an ellipsis, the
- * button disabled at 50% opacity, `aria-busy` so a screen reader hears that
- * something is happening (§8, "a refused action costs the click, not the
- * page"). `pendingLabel` names the form when the verb changes shape
+ * button at 50% opacity, `aria-busy` so a screen reader hears that something
+ * is happening (§8, "a refused action costs the click, not the page").
+ * Pending is `aria-disabled`, not `disabled`, and that is why this file is a
+ * Client Component: design-system §8 "A pending button keeps focus".
+ *
+ * `pendingLabel` names the form when the verb changes shape
  * ("Sign in" → "Signing in…"); without it a string child gains the ellipsis,
  * and a child that is not a string (an icon and a span) is rendered as it is,
  * so such a button should pass `pendingLabel` to say anything at all.
@@ -80,6 +91,7 @@ export function Button({
   disabled,
   className,
   children,
+  onClick,
   ...rest
 }: {
   variant?: ButtonVariant;
@@ -91,8 +103,10 @@ export function Button({
     <button
       {...rest}
       type={type}
-      disabled={disabled || pending}
+      disabled={disabled}
+      aria-disabled={pending || rest["aria-disabled"]}
       aria-busy={pending || undefined}
+      onClick={pending ? refuseActivation : onClick}
       className={className ? `${base} ${className}` : base}
     >
       {pending ? (pendingLabel ?? pendingForm(children)) : children}

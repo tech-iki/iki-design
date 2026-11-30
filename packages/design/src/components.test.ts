@@ -86,7 +86,8 @@ describe("Button", () => {
       createElement(Button, { variant: "destructive", pending: true, pendingLabel: "Rejecting…", children: "Reject submission" }),
     );
     expect(classOf(pending)).toBe(classes.destructiveButtonClass);
-    expect(pending).toMatch(/<button[^>]* disabled=""/);
+    expect(pending).not.toMatch(/<button[^>]* disabled=""/);
+    expect(pending).toContain('aria-disabled="true"');
     expect(pending).toContain('aria-busy="true"');
     expect(pending).toContain(">Rejecting…<");
     expect(html(createElement(Button, { variant: "destructive", pending: true, children: "Reject" }))).toContain(">Reject…<");
@@ -113,9 +114,11 @@ describe("Button", () => {
     expect(html(createElement(Button, { type: "submit", children: "Save" }))).toContain('type="submit"');
   });
 
-  it("pending disables, sets aria-busy and gives the verb its ellipsis", () => {
+  // §8 "A pending button keeps focus"; the activation paths are in button-pending.test.tsx.
+  it("pending sets aria-disabled and aria-busy, not disabled, and gives the verb its ellipsis", () => {
     const markup = html(createElement(Button, { pending: true, children: "Save" }));
-    expect(markup).toMatch(/<button[^>]* disabled=""/);
+    expect(markup).not.toMatch(/<button[^>]* disabled=""/);
+    expect(markup).toContain('aria-disabled="true"');
     expect(markup).toContain('aria-busy="true"');
     expect(markup).toContain(">Save…<");
     expect(html(createElement(Button, { pending: true, pendingLabel: "Signing in…", children: "Sign in" }))).toContain(
@@ -125,6 +128,12 @@ describe("Button", () => {
     const rest = html(createElement(Button, { children: "Save" }));
     expect(rest).not.toMatch(/<button[^>]* disabled=""/);
     expect(rest).not.toContain("aria-busy");
+    expect(rest).not.toMatch(/<button[^>]* aria-disabled=/);
+  });
+
+  it("a caller's own disabled still sets the attribute, pending or not", () => {
+    expect(html(createElement(Button, { disabled: true, children: "Save" }))).toMatch(/<button[^>]* disabled=""/);
+    expect(html(createElement(Button, { disabled: true, pending: true, children: "Save" }))).toMatch(/<button[^>]* disabled=""/);
   });
 
   // #35. The doubled ellipsis was in the child path: "Save…" became "Save……".
@@ -157,10 +166,10 @@ describe("Button", () => {
   it("passes the rest through, but pending's own attributes win", () => {
     expect(html(createElement(Button, { name: "intent", value: "save", children: "x" }))).toContain('name="intent"');
     const forced = html(
-      createElement(Button, { pending: true, children: "Save", ...({ "aria-busy": false, disabled: false } as object) }),
+      createElement(Button, { pending: true, children: "Save", ...({ "aria-busy": false, "aria-disabled": false } as object) }),
     );
     expect(forced).toContain('aria-busy="true"');
-    expect(forced).toMatch(/<button[^>]* disabled=""/);
+    expect(forced).toContain('aria-disabled="true"');
   });
 });
 

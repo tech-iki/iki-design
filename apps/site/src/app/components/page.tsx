@@ -58,7 +58,7 @@ const BUTTON_USE = `<Button>Save task</Button>
 <Button variant="warn">Move to Trash</Button>
 <Button variant="destructive">Reject submission</Button>
 
-{/* pending disables the button, sets aria-busy, and says the verb in progress */}
+{/* pending sets aria-disabled and aria-busy, says the verb in progress, and keeps focus */}
 <Button pending>Save</Button>
 <Button pending>Saving…</Button>  {/* already ends in one: no second */}
 <Button pending pendingLabel="Sending invitation…">Invite</Button>
@@ -399,7 +399,7 @@ export default function ComponentsPage() {
         </Specimen>
         <Specimen
           name="pending, disabled"
-          note="`pending` disables the button, sets `aria-busy`, and shows the verb in progress: a string child “Save” becomes “Save…”. `pendingLabel` overrides it. A plain `disabled` keeps its label."
+          note="`pending` shows the verb in progress: a string child “Save” becomes “Save…”, and `pendingLabel` overrides it. It is `aria-disabled`, not `disabled`, so it keeps focus; the rule is §8 “A pending button keeps focus”. A plain `disabled` keeps its label."
         >
           <Button pending>Save</Button>
           <Button pending pendingLabel="Sending invitation…">
