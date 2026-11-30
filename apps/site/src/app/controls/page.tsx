@@ -253,8 +253,9 @@ export default function ControlsPage() {
         <P>
           A refused action costs the click, not the page: the form stays, the
           reason appears, the values are kept. Pending state is the verb in
-          progress with an ellipsis — “Saving…” — and the button disabled at 50%
-          opacity. There are no skeletons and no spinners.
+          progress with an ellipsis — “Saving…” — and the button at 50% opacity,
+          <Mono>aria-disabled</Mono> so it keeps focus. There are no skeletons
+          and no spinners.
         </P>
       </Section>
 

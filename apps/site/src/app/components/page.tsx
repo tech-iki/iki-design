@@ -58,7 +58,7 @@ const BUTTON_USE = `<Button>Save task</Button>
 <Button variant="warn">Move to Trash</Button>
 <Button variant="destructive">Reject submission</Button>
 
-{/* pending disables the button, sets aria-busy, and says the verb in progress */}
+{/* pending sets aria-disabled and aria-busy, says the verb in progress, and keeps focus */}
 <Button pending>Save</Button>
 <Button pending>Saving…</Button>  {/* already ends in one: no second */}
 <Button pending pendingLabel="Sending invitation…">Invite</Button>
@@ -399,7 +399,7 @@ export default function ComponentsPage() {
         </Specimen>
         <Specimen
           name="pending, disabled"
-          note="`pending` disables the button, sets `aria-busy`, and shows the verb in progress: a string child “Save” becomes “Save…”. `pendingLabel` overrides it. A plain `disabled` keeps its label."
+          note="`pending` sets `aria-disabled` and `aria-busy` and shows the verb in progress: a string child “Save” becomes “Save…”, and `pendingLabel` overrides it. It is not `disabled`, so a focused button keeps focus and stays in the tab order, and it refuses every click, Enter, Space and form submission. A plain `disabled` keeps its label and leaves the tab order."
         >
           <Button pending>Save</Button>
           <Button pending pendingLabel="Sending invitation…">

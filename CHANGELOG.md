@@ -8,6 +8,48 @@ token or class is a major.
 
 ## [Unreleased]
 
+> **For a consumer upgrading from 0.7.0: a pending `Button` is no longer
+> `disabled`.** It keeps keyboard focus instead of dropping it to `<body>`
+> (tech-iki/iki-digital-library#131, WCAG 2.4.3). This is a behaviour change, and
+> a minor under the 0.y.z rules. What you may need to update:
+>
+> - **Tests.** `expect(button).toBeDisabled()`, `button.disabled === true`,
+>   `getByRole("button", { disabled: true })` or a `button:disabled` query on a
+>   *pending* button now fail. Assert `aria-disabled="true"` or
+>   `aria-busy="true"` (`toHaveAttribute("aria-disabled", "true")`) instead.
+>   A test that tabs past a pending button now stops on it. A button given
+>   `disabled` by the caller is unchanged.
+> - **CSS.** A rule of your own on `button:disabled` or `[disabled]` no longer
+>   reaches a pending button; add `[aria-disabled="true"]` beside it. The
+>   package's own strings already do, so a pending button looks as it did.
+> - **Handlers.** A pending button now receives focus and key events. Its
+>   activation is refused — the click is cancelled and `onClick` is not called —
+>   but `onKeyDown`, `onFocus` and the like still reach your code, and a click on
+>   it now bubbles to an ancestor's `onClick`, as a disabled one's did not.
+> - **Server Components.** `Button` now carries `"use client"`. A Server
+>   Component still renders it with serialisable props (strings, elements, a
+>   Server Action as `formAction`); it ships to the browser as the overlays do.
+
+### Changed
+
+- `Button` with `pending` sets `aria-disabled="true"` and no longer sets the
+  native `disabled` attribute, so a focused button keeps focus and stays in the
+  tab order while its action runs (tech-iki/iki-digital-library#131). It still
+  cannot be activated: a click, Enter, Space, and the click a form's implicit
+  submission dispatches on its default button are cancelled with
+  `preventDefault()`, so a `type="submit"` button does not submit, and the
+  caller's `onClick` is not called. `aria-busy="true"` and the pending label are
+  unchanged, and a caller's own `disabled` still sets the attribute.
+- `Button` is a Client Component (`"use client"`): the pending refusal is a click
+  handler, which a Server Component cannot give an element.
+- `primaryButtonClass`, `subtleButtonClass`, `warnButtonClass`,
+  `destructiveButtonClass`, `iconButtonClass` and `warnIconButtonClass` each gain
+  `aria-disabled:opacity-50` beside `disabled:opacity-50`, so a pending button
+  draws as a disabled one. It applies only to an element with
+  `aria-disabled="true"`; nothing else they draw changes. The strings built on
+  them — `primaryLinkButtonClass`, `subtleLinkButtonClass`, `popoverTriggerClass`
+  and `menuTriggerClass` — carry it too, by derivation.
+
 ## [0.7.0] — 2026-11-29
 
 Navigation as components: the app shell (`SkipLink`, `Rail`, `RailBrand`, `NavGroup`,

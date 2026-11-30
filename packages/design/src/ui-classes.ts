@@ -162,7 +162,7 @@ export const invalidFieldMark = "border-health-overdue-fg bg-health-overdue-bg";
 export const invalidFieldClass = `${fieldClass} ${invalidFieldMark}`;
 
 export const primaryButtonClass =
-  `${touchTarget} rounded-md bg-teal-deep px-3 py-2 text-sm font-semibold text-paper hover:bg-navy disabled:opacity-50 ${focusRing}`;
+  `${touchTarget} rounded-md bg-teal-deep px-3 py-2 text-sm font-semibold text-paper hover:bg-navy disabled:opacity-50 aria-disabled:opacity-50 ${focusRing}`;
 
 /**
  * A row action reduced to its icon (Work OS #95).
@@ -178,14 +178,14 @@ export const primaryButtonClass =
  * while the desk keeps the density the grid was measured at (Work OS #63, F24.7).
  */
 export const iconButtonClass =
-  `${touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-teal-soft hover:text-ink disabled:opacity-50 ${focusRing}`;
+  `${touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-teal-soft hover:text-ink disabled:opacity-50 aria-disabled:opacity-50 ${focusRing}`;
 
 /** The same, for an action that destroys or withdraws something. */
 export const warnIconButtonClass =
-  `${touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-warm-fg hover:bg-warm-bg disabled:opacity-50 ${focusRing}`;
+  `${touchTarget} inline-flex items-center justify-center rounded-md p-1.5 text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 ${focusRing}`;
 
 export const subtleButtonClass =
-  `${touchTarget} rounded-md border border-grid-strong px-2.5 py-1.5 text-xs text-ink hover:bg-teal-soft disabled:opacity-50 ${focusRing}`;
+  `${touchTarget} rounded-md border border-grid-strong px-2.5 py-1.5 text-xs text-ink hover:bg-teal-soft disabled:opacity-50 aria-disabled:opacity-50 ${focusRing}`;
 
 /*
  * A link drawn as a button (#36): an `<a>`, or a router `Link` that renders
@@ -215,7 +215,7 @@ export const subtleLinkButtonClass = `${subtleButtonClass} ${asAnchor}`;
  * at 3.49:1 while staying lighter than the label (Work OS #57).
  */
 export const warnButtonClass =
-  `${touchTarget} rounded-md border border-warm-fg/70 px-2.5 py-1.5 text-xs text-warm-fg hover:bg-warm-bg disabled:opacity-50 ${focusRing}`;
+  `${touchTarget} rounded-md border border-warm-fg/70 px-2.5 py-1.5 text-xs text-warm-fg hover:bg-warm-bg disabled:opacity-50 aria-disabled:opacity-50 ${focusRing}`;
 
 /**
  * An action that cannot be undone and should not look like a routine one —
@@ -235,7 +235,7 @@ export const warnButtonClass =
  * No new token: every pair is in `TOKEN_PAIRS`.
  */
 export const destructiveButtonClass =
-  `${touchTarget} rounded-md border border-health-overdue-fg bg-health-overdue-fg px-3 py-2 text-sm font-semibold text-paper hover:bg-health-overdue-bg hover:text-health-overdue-fg disabled:opacity-50 ${focusRing}`;
+  `${touchTarget} rounded-md border border-health-overdue-fg bg-health-overdue-fg px-3 py-2 text-sm font-semibold text-paper hover:bg-health-overdue-bg hover:text-health-overdue-fg disabled:opacity-50 aria-disabled:opacity-50 ${focusRing}`;
 
 /** An inline text link inside body copy or a cell. */
 export const linkClass =
