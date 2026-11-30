@@ -8,6 +8,13 @@ token or class is a major.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-11-30
+
+A pending `Button` keeps keyboard focus (tech-iki/iki-digital-library#131, WCAG 2.4.3),
+and `Button` now carries `"use client"`. A minor: the 0.y.z rules allow an incompatible
+change before 1.0 (SemVer §4), and this one breaks some consumers' tests and CSS, as the
+note below lists.
+
 > **For a consumer upgrading from 0.7.0: a pending `Button` is no longer
 > `disabled`.** It is `aria-disabled` and keeps keyboard focus
 > (tech-iki/iki-digital-library#131); why, and exactly what it refuses, is in
