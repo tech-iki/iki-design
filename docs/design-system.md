@@ -2391,7 +2391,7 @@ per-stack notes that follow.
   workflow:
 
   ```json
-  "@tech-iki/design": "https://github.com/tech-iki/iki-design/releases/download/v0.7.0/tech-iki-design-0.7.0.tgz"
+  "@tech-iki/design": "https://github.com/tech-iki/iki-design/releases/download/v0.8.0/tech-iki-design-0.8.0.tgz"
   ```
 
   Do not use a git URL (`github:tech-iki/iki-design#vX.Y.Z`, `git+https://…`).
@@ -2905,7 +2905,7 @@ This block is `packages/design/dist/tokens.json`, generated from
 ```json
 {
   "name": "IKI design system",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "source": "tech-iki/iki-design packages/design/src/tokens.ts",
   "colour": {
     "navy": "#12304a",
