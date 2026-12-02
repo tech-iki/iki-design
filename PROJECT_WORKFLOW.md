@@ -155,8 +155,9 @@ substitute a plausible-sounding value to fill either gap.
 - Staging approval owner: NONE for the package (see Delivery); Brian for the site once it has staging
 - Production environment name: not yet configured
 - Production URL or endpoint: not yet configured
-- Manual production workflow: for the package, a `v*` tag pushed by Brian runs `.github/workflows/release.yml`
-  (see Delivery below); for the site, not yet configured
+- Manual production workflow: NONE for the package: a `v*` tag pushed by Brian is a release
+  (`.github/workflows/release.yml`), not a production deploy (see Delivery below); for the site, not yet
+  configured
 - Production smoke-test command: not yet configured
 - Production health checks: not yet configured
 - Monitoring dashboard and alerts: none
@@ -180,8 +181,8 @@ substitute a plausible-sounding value to fill either gap.
 Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
 the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection or tag ruleset); the
 agents keep them. `release.yml`'s own checks still apply. For the merge gate, the v2 document
-wins on any difference, including over `## Merge`'s "Required reviewers, including code owners, have
-approved": v2's two recorded reviews replace it. The three repository decisions below (the staging exception, Brian tagging
+wins on any difference, including over `## CI and Review`'s "Required reviewers, including code owners,
+have approved" (which `## Merge` requires): v2's two recorded reviews replace it. The three repository decisions below (the staging exception, Brian tagging
 himself, and the scope of public text) were made by Waka on 2 Dec 2026 under v2 and hold for this
 repository.
 
@@ -223,7 +224,8 @@ repository.
   - removing a feature: removing or renaming an exported token, tone, class or component in
     `packages/design/src/`, or an entry in `packages/design/package.json` `exports`;
   - public text: the showcase site's copy in `apps/site/` and `README.md`;
-  - the delivery rules: this file, `AGENTS.md` and `CLAUDE.md`.
+  - added for this repository (Waka, 2 Dec 2026): the delivery rules in this file, `AGENTS.md` and
+    `CLAUDE.md`.
 
   `CHANGELOG.md`, `docs/**` and code comments are normal (not T3).
 
