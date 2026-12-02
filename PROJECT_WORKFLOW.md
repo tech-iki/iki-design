@@ -73,7 +73,7 @@ Do not use **complete**, **shipped**, or **released** without identifying the ap
 
 ## Project Configuration
 
-Every value below was verified against this repository on 20 October 2026 (the Deployment lines that cite Delivery, and Delivery itself, on 2 December 2026). **NONE** means a
+Every value below was verified against this repository on 20 October 2026. **NONE** means a
 verified absence and **not yet configured** means the infrastructure does not exist yet — do not
 substitute a plausible-sounding value to fill either gap.
 
@@ -151,7 +151,7 @@ substitute a plausible-sounding value to fill either gap.
 - Staging deployment workflow: NONE for the package (see Delivery); not yet configured for the site
 - Staging smoke-test command: NONE for the package (see Delivery); not yet configured for the site
 - Staging integration or end-to-end command: none
-- Staging approval owner: Brian
+- Staging approval owner: NONE for the package (see Delivery); Brian for the site once it has staging
 - Production environment name: not yet configured
 - Production URL or endpoint: not yet configured
 - Manual production workflow: for the package, a `v*` tag pushed by Brian runs `.github/workflows/release.yml`
@@ -177,15 +177,16 @@ substitute a plausible-sounding value to fill either gap.
 ### Delivery (AUTONOMOUS-DELIVERY v2)
 
 Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
-the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection); the
+the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection or tag ruleset); the
 agents keep them. `release.yml`'s own checks still apply. For the merge gate, the v2 document
 wins on any difference. The three repository decisions below (the staging exception, Brian tagging
 himself, and the scope of public text) were made by Waka on 2 Dec 2026 under v2 and hold for this
 repository.
 
 - Staging: **none — a documented exception** to this file's staging rules (v2 part 3: "n/a, a package"),
-  and to Manual Production Promotion's "never triggered by a push … tag": Brian pushing the tag by hand
-  is the human production step that `release.yml` follows.
+  and to Manual Production Promotion and its production-workflow requirements ("must never be triggered
+  automatically by a push, merge, tag, …"): Brian pushing the tag by hand is the human production step
+  that `release.yml` follows.
   A merge to `main` deploys nothing. Pushing a `v*` tag publishes the release tarball at once, so the
   staging step for a version is each consuming app's own: an app adopts the new tag through its own
   staging and its own promotion. That is why tagging is Brian's step (below). The showcase site
@@ -194,8 +195,11 @@ repository.
 - Production: a `v*` tag and its GitHub Release (`.github/workflows/release.yml`) are the release.
   Tagging and releasing, including a hand run of "Release asset", are **Brian's step only**: Brian
   creates the tag himself. His PROMOTE reply to a release note approves that note; no builder runs
-  anything on it. Builder agents never tag, release or publish.
+  anything on it. The hand run is only for a tag with no asset yet; `replace_assets=true` is never used.
+  Builder agents never tag, release or publish.
 - Ready list: on the AUTONOMOUS-DELIVERY v2 ready list since 2 Dec 2026, so a builder may merge to `main`.
+  The ready-list entry is the standing explicit authorization to merge that Merge and Safety and
+  Approval Boundaries require, under the gate below.
 - Merge gate: AUTONOMOUS-DELIVERY v2, part 2 (OpenBot Shared, `delivery/autonomous-delivery/AUTONOMOUS-DELIVERY-v2.md`).
   In short, on the head commit: CI green; `/code-review` and Sekem's independent review (as v2 part 2
   defines it) both recorded under `## Reviews`; pr-readiness READY from Waka; and
