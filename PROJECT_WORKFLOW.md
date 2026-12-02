@@ -73,7 +73,8 @@ Do not use **complete**, **shipped**, or **released** without identifying the ap
 
 ## Project Configuration
 
-Every value below was verified against this repository on 20 October 2026. **NONE** means a
+Every value below was verified against this repository on 20 October 2026; the Deployment entries
+and the Delivery subsection were re-verified on 2 December 2026. **NONE** means a
 verified absence and **not yet configured** means the infrastructure does not exist yet — do not
 substitute a plausible-sounding value to fill either gap.
 
@@ -145,21 +146,25 @@ substitute a plausible-sounding value to fill either gap.
 
 ### Deployment
 
-- Staging environment name: **not yet configured** — the site has no hosting yet
-- Staging URL or endpoint: not yet configured
-- Staging deployment workflow: not yet configured
-- Staging smoke-test command: not yet configured
+- Staging environment name: **NONE for the package** (a documented exception, see Delivery below);
+  not yet configured for the site, which has no hosting yet
+- Staging URL or endpoint: NONE for the package (see Delivery); not yet configured for the site
+- Staging deployment workflow: NONE for the package (see Delivery); not yet configured for the site
+- Staging smoke-test command: NONE for the package (see Delivery); not yet configured for the site
 - Staging integration or end-to-end command: none
-- Staging approval owner: Brian
-- Production environment name: not yet configured
-- Production URL or endpoint: not yet configured
-- Manual production workflow: not yet configured
-- Production smoke-test command: not yet configured
-- Production health checks: not yet configured
+- Staging approval owner: NONE for the package (see Delivery); Brian for the site once it has staging
+- Production environment name: NONE for the package (see Delivery); not yet configured for the site
+- Production URL or endpoint: NONE for the package (see Delivery); not yet configured for the site
+- Manual production workflow: NONE for the package: a `v*` tag pushed by Brian is a release
+  (`.github/workflows/release.yml`), not a production deploy (see Delivery below); for the site, not yet
+  configured
+- Production smoke-test command: NONE for the package (see Delivery); not yet configured for the site
+- Production health checks: NONE for the package (see Delivery); not yet configured for the site
 - Monitoring dashboard and alerts: none
 - Minimum observation period: NONE stated
-- Rollback workflow: not yet configured. For the package, a rollback is consumers pinning the previous
-  tag; a published npm version is never unpublished, it is superseded.
+- Rollback workflow: for the package, a rollback is consumers pinning the previous tag; a published release
+  or npm version is never unpublished or reused, it is superseded (see Delivery below). For the site:
+  not yet configured.
 - Last-known-good release lookup: the newest tag whose `CHANGELOG.md` section is not marked as withdrawn
 
 ### Data, Configuration, and Operations
@@ -170,6 +175,66 @@ substitute a plausible-sounding value to fill either gap.
 - Feature flag system: none
 - Required environment variables: none
 - Observability requirements: none
+
+### Delivery (AUTONOMOUS-DELIVERY v2)
+
+Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
+the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection or tag ruleset); the
+agents keep them. `release.yml`'s own checks still apply. For the merge gate, the v2 document
+wins on any difference, including over `## CI and Review`'s "Required reviewers, including code owners,
+have approved" (which `## Merge` requires): v2's two recorded reviews replace it.
+The repository decisions below (the staging exception, Brian tagging himself, the scope of public text,
+and the delivery rule files as T3) were made by Waka on 2 Dec 2026 under v2 and hold for this
+repository.
+
+- Staging: **none — a documented exception** to this file's staging rules (v2 part 3: "n/a, a package"),
+  and to Manual Production Promotion and its production-workflow requirements ("must never be triggered
+  automatically by a push, merge, tag, …"): Brian pushing the tag by hand is the human release step
+  that `release.yml` follows.
+  This also reads against `AGENTS.md` and `CLAUDE.md` ("Production requires current successful staging
+  evidence"), which rank above this file. The conflict is settled this way: for this package a `v*` tag
+  is a release, not a production deploy. Production for iki-design code is a consuming app's promotion,
+  and that already requires the app's current staging evidence, so the higher rule is met where
+  production actually happens. Brian tags.
+  A merge to `main` deploys nothing. Pushing a `v*` tag publishes the release tarball at once, so the
+  staging step for a version is each consuming app's own: an app adopts the new tag through its own
+  staging and its own promotion. That is why tagging is Brian's step (below). The showcase site
+  (`apps/site`) has no hosting yet (see Deployment above); when it gets hosting, it needs its own
+  staging entry here.
+- Production: a `v*` tag and its GitHub Release (`.github/workflows/release.yml`) are the release.
+  Tagging and releasing, including a hand run of "Release asset", are **Brian's step only**: Brian
+  creates the tag himself. His PROMOTE reply to a release note approves that note; no builder runs
+  anything on it. The hand run is only for a tag with no asset yet; `replace_assets=true` is never used.
+  Builder agents never tag, release or publish.
+- Ready list: on the AUTONOMOUS-DELIVERY v2 ready list since 2 Dec 2026, so a builder may merge to `main`.
+  The ready-list entry is the standing explicit authorization to merge that `## Merge` and
+  `## Safety and Approval Boundaries` require, under the gate below.
+- Merge gate: AUTONOMOUS-DELIVERY v2, part 2 (OpenBot Shared, `delivery/autonomous-delivery/AUTONOMOUS-DELIVERY-v2.md`).
+  In short, on the head commit: CI green; `/code-review` and Sekem's independent review (as v2 part 2
+  defines it) both recorded under `## Reviews`; pr-readiness READY from Waka; and
+  not T3 unless Brian approved it in his own words, passed on by Wanau. A must-fix finding is fixed and
+  **both** reviews are re-run on the new head. Merge with `gh pr merge <n> --squash --match-head-commit <sha>`,
+  never `--admin` and never `--force`, then report the merge to Waka. Stop rules: a red check is fixed, never bypassed; two
+  failed fix attempts go to Waka; nothing outside the brief.
+- T3: every T3 class in v2 part 2 applies here (including secrets and
+  Tingting's five: unrequested client changes, messaging real people, legal/public/pricing text,
+  removing features or data, new paid services).
+  In this repository they land on:
+  - CI, workflow and deploy files: `.github/**` (`ci.yml`; `release.yml`, which builds and publishes the
+    release) and `.nvmrc` (`release.yml` reads it as `node-version-file`);
+  - removing a feature: removing or renaming an exported token, tone, class, component or icon
+    (`packages/design/src/`, and the icon list in `packages/design/scripts/build-icons.ts`, which
+    generates `src/icons.generated.tsx`), or an entry in `packages/design/package.json` `exports`;
+  - public text: the showcase site's copy in `apps/site/` and `README.md`;
+  - added for this repository (Waka, 2 Dec 2026): the delivery rule files `PROJECT_WORKFLOW.md`,
+    `AGENTS.md` and `CLAUDE.md`, whole files.
+
+  `CHANGELOG.md`, `docs/**` and code comments are normal (not T3).
+
+  There are no migrations, auth, payments, or member or patient data here.
+- Rollback: revert the squash commit on `main`; a revert that touches T3 is itself T3. For a released
+  version, apps pin the previous release tag. A published release is superseded by a new version (its bump
+  set by Version Rules), never unpublished or reused (see Rollback and Roll-Forward and Version Rules below).
 
 ## Starting a Task
 
