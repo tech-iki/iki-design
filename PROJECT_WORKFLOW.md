@@ -73,7 +73,8 @@ Do not use **complete**, **shipped**, or **released** without identifying the ap
 
 ## Project Configuration
 
-Every value below was verified against this repository on 20 October 2026. **NONE** means a
+Every value below was verified against this repository on 20 October 2026; the Deployment entries
+and the Delivery subsection were re-verified on 2 December 2026. **NONE** means a
 verified absence and **not yet configured** means the infrastructure does not exist yet — do not
 substitute a plausible-sounding value to fill either gap.
 
@@ -179,7 +180,8 @@ substitute a plausible-sounding value to fill either gap.
 Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
 the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection or tag ruleset); the
 agents keep them. `release.yml`'s own checks still apply. For the merge gate, the v2 document
-wins on any difference. The three repository decisions below (the staging exception, Brian tagging
+wins on any difference, including over `## Merge`'s "Required reviewers, including code owners, have
+approved": v2's two recorded reviews replace it. The three repository decisions below (the staging exception, Brian tagging
 himself, and the scope of public text) were made by Waka on 2 Dec 2026 under v2 and hold for this
 repository.
 
@@ -187,6 +189,11 @@ repository.
   and to Manual Production Promotion and its production-workflow requirements ("must never be triggered
   automatically by a push, merge, tag, …"): Brian pushing the tag by hand is the human production step
   that `release.yml` follows.
+  This also reads against `AGENTS.md` and `CLAUDE.md` ("Production requires current successful staging
+  evidence"), which rank above this file. The conflict is settled this way: for this package a `v*` tag
+  is a release, not a production deploy. Production for iki-design code is a consuming app's promotion,
+  and that already requires the app's current staging evidence, so the higher rule is met where
+  production actually happens. Brian tags.
   A merge to `main` deploys nothing. Pushing a `v*` tag publishes the release tarball at once, so the
   staging step for a version is each consuming app's own: an app adopts the new tag through its own
   staging and its own promotion. That is why tagging is Brian's step (below). The showcase site
@@ -198,8 +205,8 @@ repository.
   anything on it. The hand run is only for a tag with no asset yet; `replace_assets=true` is never used.
   Builder agents never tag, release or publish.
 - Ready list: on the AUTONOMOUS-DELIVERY v2 ready list since 2 Dec 2026, so a builder may merge to `main`.
-  The ready-list entry is the standing explicit authorization to merge that Merge and Safety and
-  Approval Boundaries require, under the gate below.
+  The ready-list entry is the standing explicit authorization to merge that `## Merge` and
+  `## Safety and Approval Boundaries` require, under the gate below.
 - Merge gate: AUTONOMOUS-DELIVERY v2, part 2 (OpenBot Shared, `delivery/autonomous-delivery/AUTONOMOUS-DELIVERY-v2.md`).
   In short, on the head commit: CI green; `/code-review` and Sekem's independent review (as v2 part 2
   defines it) both recorded under `## Reviews`; pr-readiness READY from Waka; and
@@ -207,7 +214,9 @@ repository.
   **both** reviews are re-run on the new head. Merge with `gh pr merge <n> --squash --match-head-commit <sha>`,
   never `--admin` and never `--force`, then report the merge to Waka. Stop rules: a red check is fixed, never bypassed; two
   failed fix attempts go to Waka; nothing outside the brief.
-- T3: every T3 class in v2 part 2 applies here (including secrets, public text and Tingting's five).
+- T3: every T3 class in v2 part 2 applies here (including secrets and
+  Tingting's five: unrequested client changes, messaging real people, legal/public/pricing text,
+  removing features or data, new paid services).
   In this repository they land on:
   - CI, workflow and deploy files: `.github/**` (`ci.yml`; `release.yml`, which builds and publishes the
     release) and `.nvmrc` (`release.yml` reads it as `node-version-file`);
