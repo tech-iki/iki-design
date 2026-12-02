@@ -145,15 +145,17 @@ substitute a plausible-sounding value to fill either gap.
 
 ### Deployment
 
-- Staging environment name: **not yet configured** — the site has no hosting yet
-- Staging URL or endpoint: not yet configured
-- Staging deployment workflow: not yet configured
-- Staging smoke-test command: not yet configured
+- Staging environment name: **NONE for the package** (a documented exception, see Delivery below);
+  not yet configured for the site, which has no hosting yet
+- Staging URL or endpoint: NONE for the package (see Delivery); not yet configured for the site
+- Staging deployment workflow: NONE for the package (see Delivery); not yet configured for the site
+- Staging smoke-test command: NONE for the package (see Delivery); not yet configured for the site
 - Staging integration or end-to-end command: none
 - Staging approval owner: Brian
 - Production environment name: not yet configured
 - Production URL or endpoint: not yet configured
-- Manual production workflow: not yet configured
+- Manual production workflow: for the package, a `v*` tag pushed by Brian runs `.github/workflows/release.yml`
+  (see Delivery below); for the site, not yet configured
 - Production smoke-test command: not yet configured
 - Production health checks: not yet configured
 - Monitoring dashboard and alerts: none
@@ -176,24 +178,26 @@ substitute a plausible-sounding value to fill either gap.
 
 Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
 the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection); the
-agents keep them. `release.yml`'s own checks still apply. Where this section is shorter than the v2
-document, the v2 document wins.
+agents keep them. `release.yml`'s own checks still apply. Where this section differs from the v2
+document in any way, the v2 document wins.
 
-- Staging: **none.** A merge to `main` deploys nothing. Pushing a `v*` tag publishes the release
-  tarball at once, with no staging step before it is public; that is why tagging is Brian's step (below).
-  Each consuming app checks a new tag on its own staging before its own promotion. The showcase site
+- Staging: **none — a documented exception** to this file's staging rules (v2 part 3: "n/a, a package").
+  A merge to `main` deploys nothing. Pushing a `v*` tag publishes the release tarball at once, so the
+  staging step for a version is each consuming app's own: an app adopts the new tag through its own
+  staging and its own promotion. That is why tagging is Brian's step (below). The showcase site
   (`apps/site`) has no hosting yet (see Deployment above); when it gets hosting, it needs its own
   staging entry here.
 - Production: a `v*` tag and its GitHub Release (`.github/workflows/release.yml`) are the release.
-  Tagging and releasing, including a hand run of "Release asset", are **Brian's step only**, one
-  PROMOTE reply per version. Builder agents never tag, release or publish.
+  Tagging and releasing, including a hand run of "Release asset", are **Brian's step only**: Brian
+  creates the tag himself. His PROMOTE reply to a release note approves that note; no builder runs
+  anything on it. Builder agents never tag, release or publish.
 - Ready list: on the AUTONOMOUS-DELIVERY v2 ready list since 2 Dec 2026, so a builder may merge to `main`.
 - Merge gate: AUTONOMOUS-DELIVERY v2, part 2 (OpenBot Shared, `delivery/autonomous-delivery/AUTONOMOUS-DELIVERY-v2.md`).
   In short, on the head commit: CI green; `/code-review` and Sekem's independent review (as v2 part 2
   defines it) both recorded under `## Reviews`; pr-readiness READY from Waka; and
   not T3 unless Brian approved it in his own words, passed on by Wanau. A must-fix finding is fixed and
   **both** reviews are re-run on the new head. Merge with `gh pr merge <n> --squash --match-head-commit <sha>`,
-  never `--admin`, then report the merge to Waka. Stop rules: a red check is fixed, never bypassed; two
+  never `--admin` and never `--force`, then report the merge to Waka. Stop rules: a red check is fixed, never bypassed; two
   failed fix attempts go to Waka; nothing outside the brief.
 - T3: every T3 class in v2 part 2 applies here (including secrets, public text and Tingting's five).
   In this repository they land on:
@@ -201,13 +205,15 @@ document, the v2 document wins.
     release) and `.nvmrc` (`release.yml` reads it as `node-version-file`);
   - removing a feature: removing or renaming an exported token, tone, class or component in
     `packages/design/src/`, or an entry in `packages/design/package.json` `exports`;
-  - public text (the repository is public): the showcase site's copy in `apps/site/`, `README.md`,
-    `docs/**`, and `CHANGELOG.md` (`release.yml` publishes its section as the Release notes).
+  - public text: the showcase site's copy in `apps/site/` and `README.md`;
+  - the delivery rules: this file, `AGENTS.md` and `CLAUDE.md`.
 
-  There are no migrations, auth, payments, member or patient data here.
+  `CHANGELOG.md`, `docs/**` and code comments are normal (not T3).
+
+  There are no migrations, auth, payments, or member or patient data here.
 - Rollback: revert the squash commit on `main`; a revert that touches T3 is itself T3. For a released
-  version, apps pin the previous release tag. A published release is superseded by a new patch version,
-  never deleted or reused (see Rollback and Roll-Forward and Version Rules below).
+  version, apps pin the previous release tag. A published release is superseded by a new version (its bump
+  set by Version Rules), never deleted or reused (see Rollback and Roll-Forward and Version Rules below).
 
 ## Starting a Task
 
