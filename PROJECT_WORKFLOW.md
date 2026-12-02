@@ -153,13 +153,13 @@ substitute a plausible-sounding value to fill either gap.
 - Staging smoke-test command: NONE for the package (see Delivery); not yet configured for the site
 - Staging integration or end-to-end command: none
 - Staging approval owner: NONE for the package (see Delivery); Brian for the site once it has staging
-- Production environment name: not yet configured
-- Production URL or endpoint: not yet configured
+- Production environment name: NONE for the package (see Delivery); not yet configured for the site
+- Production URL or endpoint: NONE for the package (see Delivery); not yet configured for the site
 - Manual production workflow: NONE for the package: a `v*` tag pushed by Brian is a release
   (`.github/workflows/release.yml`), not a production deploy (see Delivery below); for the site, not yet
   configured
-- Production smoke-test command: not yet configured
-- Production health checks: not yet configured
+- Production smoke-test command: NONE for the package (see Delivery); not yet configured for the site
+- Production health checks: NONE for the package (see Delivery); not yet configured for the site
 - Monitoring dashboard and alerts: none
 - Minimum observation period: NONE stated
 - Rollback workflow: for the package, a rollback is consumers pinning the previous tag; a published release
@@ -182,13 +182,14 @@ Added 2 Dec 2026 (verified against the repository that day), after Brian approve
 the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection or tag ruleset); the
 agents keep them. `release.yml`'s own checks still apply. For the merge gate, the v2 document
 wins on any difference, including over `## CI and Review`'s "Required reviewers, including code owners,
-have approved" (which `## Merge` requires): v2's two recorded reviews replace it. The three repository decisions below (the staging exception, Brian tagging
-himself, and the scope of public text) were made by Waka on 2 Dec 2026 under v2 and hold for this
+have approved" (which `## Merge` requires): v2's two recorded reviews replace it.
+The repository decisions below (the staging exception, Brian tagging himself, the scope of public text,
+and the delivery rule files as T3) were made by Waka on 2 Dec 2026 under v2 and hold for this
 repository.
 
 - Staging: **none — a documented exception** to this file's staging rules (v2 part 3: "n/a, a package"),
   and to Manual Production Promotion and its production-workflow requirements ("must never be triggered
-  automatically by a push, merge, tag, …"): Brian pushing the tag by hand is the human production step
+  automatically by a push, merge, tag, …"): Brian pushing the tag by hand is the human release step
   that `release.yml` follows.
   This also reads against `AGENTS.md` and `CLAUDE.md` ("Production requires current successful staging
   evidence"), which rank above this file. The conflict is settled this way: for this package a `v*` tag
@@ -221,11 +222,12 @@ repository.
   In this repository they land on:
   - CI, workflow and deploy files: `.github/**` (`ci.yml`; `release.yml`, which builds and publishes the
     release) and `.nvmrc` (`release.yml` reads it as `node-version-file`);
-  - removing a feature: removing or renaming an exported token, tone, class or component in
-    `packages/design/src/`, or an entry in `packages/design/package.json` `exports`;
+  - removing a feature: removing or renaming an exported token, tone, class, component or icon
+    (`packages/design/src/`, and the icon list in `packages/design/scripts/build-icons.ts`, which
+    generates `src/icons.generated.tsx`), or an entry in `packages/design/package.json` `exports`;
   - public text: the showcase site's copy in `apps/site/` and `README.md`;
-  - added for this repository (Waka, 2 Dec 2026): the delivery rules in this file, `AGENTS.md` and
-    `CLAUDE.md`.
+  - added for this repository (Waka, 2 Dec 2026): the delivery rule files `PROJECT_WORKFLOW.md`,
+    `AGENTS.md` and `CLAUDE.md`, whole files.
 
   `CHANGELOG.md`, `docs/**` and code comments are normal (not T3).
 
