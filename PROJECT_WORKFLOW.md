@@ -171,6 +171,26 @@ substitute a plausible-sounding value to fill either gap.
 - Required environment variables: none
 - Observability requirements: none
 
+### Delivery (AUTONOMOUS-DELIVERY v2)
+
+Added 2 Dec 2026. Every rule here is kept by the agents themselves; GitHub enforces none of it.
+
+- Staging: **none.** This repository is a package, not a deployed app. A merge to `main` deploys
+  nothing; apps only pick up a change when they pin a new `v*` tag through their own staging.
+- Production: a `v*` tag and its GitHub Release (`.github/workflows/release.yml`) are the release.
+  Tagging and releasing are **Brian's step only**, one PROMOTE reply per version. Builder agents never
+  tag, release or publish. Each app adopts a tag through its own staging and its own promotion.
+- Ready list: on the AUTONOMOUS-DELIVERY v2 ready list since 2 Dec 2026, so a builder may merge to `main`.
+- Merge gate: AUTONOMOUS-DELIVERY v2, part 2 (OpenBot Shared, `delivery/autonomous-delivery/AUTONOMOUS-DELIVERY-v2.md`).
+  In short, on the head commit: CI green, `/code-review` and an independent review recorded under
+  `## Reviews`, pr-readiness READY, and not T3 unless Brian approved it. Merge with
+  `gh pr merge <n> --squash --match-head-commit <sha>`, never `--admin`.
+- T3 paths in this repo: `.github/**` (`ci.yml`, and `release.yml`, which builds the release), and
+  removing a token, tone or class from `packages/design/src/` (removing a feature every app relies on).
+  There are no migrations, auth, payments, member or patient data, or other deploy files here.
+- Rollback: revert the squash commit on `main`. For a released version, apps pin the previous tag;
+  a published version is superseded, never deleted.
+
 ## Starting a Task
 
 When beginning work:
