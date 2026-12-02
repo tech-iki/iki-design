@@ -159,7 +159,7 @@ substitute a plausible-sounding value to fill either gap.
 - Monitoring dashboard and alerts: none
 - Minimum observation period: NONE stated
 - Rollback workflow: for the package, a rollback is consumers pinning the previous tag; a published release
-  tarball is never deleted or replaced, it is superseded. See Delivery below. For the site: not yet configured.
+  is never deleted, it is superseded (see Delivery below). For the site: not yet configured.
 - Last-known-good release lookup: the newest tag whose `CHANGELOG.md` section is not marked as withdrawn
 
 ### Data, Configuration, and Operations
@@ -174,14 +174,14 @@ substitute a plausible-sounding value to fill either gap.
 ### Delivery (AUTONOMOUS-DELIVERY v2)
 
 Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
-the same day. Every rule here is kept by the agents themselves; GitHub enforces none of it.
+the same day. Every rule here is kept by the agents themselves; GitHub enforces none of it. Where this
+section is shorter than the v2 document, the v2 document wins.
 
 - Staging: **none.** A merge to `main` deploys nothing. Pushing a `v*` tag publishes the release
-  tarball at once, so there is no staging step before a release is public: that is why tagging is Brian's
-  step (below). Each consuming app then checks a new tag on its own staging before its own promotion.
-  A `-rc` tag, which `release.yml` marks as a prerelease, can be checked by an app before the final tag;
-  that is also a tag, so also Brian's step. The showcase site (`apps/site`) has no hosting yet (see
-  Deployment above); when it gets hosting, it needs its own staging entry here.
+  tarball at once, with no staging step before it is public; that is why tagging is Brian's step (below).
+  Each consuming app checks a new tag on its own staging before its own promotion. The showcase site
+  (`apps/site`) has no hosting yet (see Deployment above); when it gets hosting, it needs its own
+  staging entry here.
 - Production: a `v*` tag and its GitHub Release (`.github/workflows/release.yml`) are the release.
   Tagging and releasing, including a hand run of "Release asset", are **Brian's step only**, one
   PROMOTE reply per version. Builder agents never tag, release or publish.
@@ -189,22 +189,24 @@ the same day. Every rule here is kept by the agents themselves; GitHub enforces 
 - Merge gate: AUTONOMOUS-DELIVERY v2, part 2 (OpenBot Shared, `delivery/autonomous-delivery/AUTONOMOUS-DELIVERY-v2.md`).
   In short, on the head commit: CI green; `/code-review` and Sekem's independent review (fresh context,
   each acceptance criterion checked) both recorded under `## Reviews`; pr-readiness READY from Waka; and
-  not T3 unless Brian approved it in his own words, passed on by Wanau. A must-fix finding is fixed and **both** reviews are
-  re-run on the new head. Merge with `gh pr merge <n> --squash --match-head-commit <sha>`, never `--admin`,
-  then report the merge to Waka. The v2 document wins where this summary is shorter.
-- T3 paths in this repo:
-  - `.github/**` (`ci.yml`, and `release.yml`, which builds the release);
-  - removing **or renaming** an exported token, tone, class or component in `packages/design/src/`
-    (a breaking change for every app);
-  - what decides the release tarball: `packages/design/package.json` `exports` (the subpath exports),
-    `files` and `scripts.build`, the build scripts `packages/design/scripts/**`, and `.nvmrc`
-    (`release.yml` reads it as `node-version-file`).
+  not T3 unless Brian approved it in his own words, passed on by Wanau. A must-fix finding is fixed and
+  **both** reviews are re-run on the new head. Merge with `gh pr merge <n> --squash --match-head-commit <sha>`,
+  never `--admin`, then report the merge to Waka. Stop rules: a red check is fixed, never bypassed; two
+  failed fix attempts go to Waka; nothing outside the brief.
+- T3: every T3 class in v2 part 2 applies here (including secrets, public text and Tingting's five).
+  In this repository they land on:
+  - CI, workflow and deploy files: `.github/**` (`ci.yml`; `release.yml`, which builds and publishes the
+    release) and `.nvmrc` (`release.yml` reads it as `node-version-file`);
+  - removing a feature: any breaking change to an exported token, tone, class or component in
+    `packages/design/src/` or to `packages/design/package.json` `exports` (removal, rename, or an
+    incompatible change);
+  - public text: the showcase site's copy in `apps/site/` and `README.md`.
 
-  There are no migrations, auth, payments, member or patient data, or other deploy files here.
-- Rollback: revert the squash commit on `main`; a revert that touches a T3 path above is itself T3. For a
-  released version, apps pin the previous tag. A published version is superseded, never deleted, and
-  `release.yml`'s `replace_assets` input is never used on a published version without Brian (it changes
-  the tarball's integrity hash for every consumer).
+  There are no migrations, auth, payments, member or patient data here.
+- Rollback: revert the squash commit on `main`; a revert that touches T3 is itself T3. For a released
+  version, apps pin the previous release tag. A published release is superseded, never deleted; its
+  asset is replaced (`release.yml`'s `replace_assets` input) only with Brian's approval, since that
+  changes the tarball's integrity hash for every consumer.
 
 ## Starting a Task
 
