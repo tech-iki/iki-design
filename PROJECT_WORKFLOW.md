@@ -158,8 +158,8 @@ substitute a plausible-sounding value to fill either gap.
 - Production health checks: not yet configured
 - Monitoring dashboard and alerts: none
 - Minimum observation period: NONE stated
-- Rollback workflow: not yet configured. For the package, a rollback is consumers pinning the previous
-  tag; a published npm version is never unpublished, it is superseded.
+- Rollback workflow: for the package, a rollback is consumers pinning the previous tag; a published npm
+  version is never unpublished, it is superseded. See Delivery below. For the site: not yet configured.
 - Last-known-good release lookup: the newest tag whose `CHANGELOG.md` section is not marked as withdrawn
 
 ### Data, Configuration, and Operations
@@ -173,23 +173,36 @@ substitute a plausible-sounding value to fill either gap.
 
 ### Delivery (AUTONOMOUS-DELIVERY v2)
 
-Added 2 Dec 2026. Every rule here is kept by the agents themselves; GitHub enforces none of it.
+Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
+the same day. Every rule here is kept by the agents themselves; GitHub enforces none of it.
 
-- Staging: **none.** This repository is a package, not a deployed app. A merge to `main` deploys
-  nothing; apps only pick up a change when they pin a new `v*` tag through their own staging.
+- Staging: **none for the package.** A merge to `main` deploys nothing. The package's staging is each
+  consuming app's staging: an app pins a new `v*` tag and verifies it on its own staging before its own
+  promotion. That is how this repository meets the Mandatory Delivery Policy's staging rule. The
+  showcase site (`apps/site`) has no hosting yet (see Deployment above); when it gets hosting, it needs its
+  own staging entry here.
 - Production: a `v*` tag and its GitHub Release (`.github/workflows/release.yml`) are the release.
-  Tagging and releasing are **Brian's step only**, one PROMOTE reply per version. Builder agents never
-  tag, release or publish. Each app adopts a tag through its own staging and its own promotion.
+  Tagging and releasing, including a hand run of "Release asset", are **Brian's step only**, one
+  PROMOTE reply per version. Builder agents never tag, release or publish.
 - Ready list: on the AUTONOMOUS-DELIVERY v2 ready list since 2 Dec 2026, so a builder may merge to `main`.
 - Merge gate: AUTONOMOUS-DELIVERY v2, part 2 (OpenBot Shared, `delivery/autonomous-delivery/AUTONOMOUS-DELIVERY-v2.md`).
-  In short, on the head commit: CI green, `/code-review` and an independent review recorded under
-  `## Reviews`, pr-readiness READY, and not T3 unless Brian approved it. Merge with
-  `gh pr merge <n> --squash --match-head-commit <sha>`, never `--admin`.
-- T3 paths in this repo: `.github/**` (`ci.yml`, and `release.yml`, which builds the release), and
-  removing a token, tone or class from `packages/design/src/` (removing a feature every app relies on).
+  In short, on the head commit: CI green; `/code-review` and Sekem's independent review (fresh context,
+  each acceptance criterion checked) both recorded under `## Reviews`; pr-readiness READY from Waka; and
+  not T3 unless Brian approved it in his own words. A must-fix finding is fixed and **both** reviews are
+  re-run on the new head. Merge with `gh pr merge <n> --squash --match-head-commit <sha>`, never `--admin`,
+  then report the merge to Waka. The v2 document wins where this summary is shorter.
+- T3 paths in this repo:
+  - `.github/**` (`ci.yml`, and `release.yml`, which builds the release);
+  - removing **or renaming** an exported token, tone, class, component or subpath export in
+    `packages/design/src/` (a breaking change for every app);
+  - `packages/design/package.json` `exports`, `files` and `scripts.prepare` (`prepare` runs on every
+    consumer's install of the tarball).
+
   There are no migrations, auth, payments, member or patient data, or other deploy files here.
-- Rollback: revert the squash commit on `main`. For a released version, apps pin the previous tag;
-  a published version is superseded, never deleted.
+- Rollback: revert the squash commit on `main`; a revert that touches a T3 path above is itself T3. For a
+  released version, apps pin the previous tag. A published version is superseded, never deleted, and
+  `release.yml`'s `replace_assets` input is never used on a published version without Brian (it changes
+  the tarball's integrity hash for every consumer).
 
 ## Starting a Task
 
