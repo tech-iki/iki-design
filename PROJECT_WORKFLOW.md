@@ -73,7 +73,7 @@ Do not use **complete**, **shipped**, or **released** without identifying the ap
 
 ## Project Configuration
 
-Every value below was verified against this repository on 20 October 2026 (Delivery and the rollback line on 2 December 2026). **NONE** means a
+Every value below was verified against this repository on 20 October 2026 (the Deployment lines that cite Delivery, and Delivery itself, on 2 December 2026). **NONE** means a
 verified absence and **not yet configured** means the infrastructure does not exist yet — do not
 substitute a plausible-sounding value to fill either gap.
 
@@ -161,7 +161,7 @@ substitute a plausible-sounding value to fill either gap.
 - Monitoring dashboard and alerts: none
 - Minimum observation period: NONE stated
 - Rollback workflow: for the package, a rollback is consumers pinning the previous tag; a published release
-  or npm version is never deleted or unpublished, it is superseded (see Delivery below). For the site:
+  or npm version is never unpublished or reused, it is superseded (see Delivery below). For the site:
   not yet configured.
 - Last-known-good release lookup: the newest tag whose `CHANGELOG.md` section is not marked as withdrawn
 
@@ -178,10 +178,14 @@ substitute a plausible-sounding value to fill either gap.
 
 Added 2 Dec 2026 (verified against the repository that day), after Brian approved AUTONOMOUS-DELIVERY v2
 the same day. GitHub enforces none of the merge gate or the tagging rules (no branch protection); the
-agents keep them. `release.yml`'s own checks still apply. Where this section differs from the v2
-document in any way, the v2 document wins.
+agents keep them. `release.yml`'s own checks still apply. For the merge gate, the v2 document
+wins on any difference. The three repository decisions below (the staging exception, Brian tagging
+himself, and the scope of public text) were made by Waka on 2 Dec 2026 under v2 and hold for this
+repository.
 
-- Staging: **none — a documented exception** to this file's staging rules (v2 part 3: "n/a, a package").
+- Staging: **none — a documented exception** to this file's staging rules (v2 part 3: "n/a, a package"),
+  and to Manual Production Promotion's "never triggered by a push … tag": Brian pushing the tag by hand
+  is the human production step that `release.yml` follows.
   A merge to `main` deploys nothing. Pushing a `v*` tag publishes the release tarball at once, so the
   staging step for a version is each consuming app's own: an app adopts the new tag through its own
   staging and its own promotion. That is why tagging is Brian's step (below). The showcase site
@@ -213,7 +217,7 @@ document in any way, the v2 document wins.
   There are no migrations, auth, payments, or member or patient data here.
 - Rollback: revert the squash commit on `main`; a revert that touches T3 is itself T3. For a released
   version, apps pin the previous release tag. A published release is superseded by a new version (its bump
-  set by Version Rules), never deleted or reused (see Rollback and Roll-Forward and Version Rules below).
+  set by Version Rules), never unpublished or reused (see Rollback and Roll-Forward and Version Rules below).
 
 ## Starting a Task
 
